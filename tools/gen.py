@@ -63,7 +63,7 @@ def head(title,desc,active,path='',base=False):
 </head>
 <body>
 <header class="top"><div class="wrap bar">
-<a class="brand" href="index.html" aria-label="الرئيسية"><img src="assets/logo.png" alt="Self Growth" width="52" height="52"></a>
+<a class="brand" href="index.html" aria-label="الرئيسية"><img src="assets/logo.png" alt="Self Growth" width="52" height="52"><span class="bname">مهارات النجاح</span></a>
 <button class="burger" aria-label="القائمة" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
 <nav id="nav" class="nav">{nav}</nav>
 <div class="soc"><a href="{FB}" target="_blank" rel="noopener noreferrer" class="fb" aria-label="فيسبوك">{FB_ICON}</a><a href="{CH}" target="_blank" rel="noopener noreferrer" class="yt" aria-label="يوتيوب">{YT_ICON}</a></div>
@@ -105,8 +105,7 @@ h=head('Self Growth | طور مهاراتك وحقق أهدافك','محتوى �
 h+=f'''<main>
 <section class="hero"><div class="wrap herow">
 <div class="htxt"><div class="hcard"><span class="hcap"><img src="assets/logo.png" alt="Self Growth" width="96" height="96"></span>
-<p class="hbrand" dir="ltr">SUCCESS SKILLS</p>
-<h1>المعرفة تصنع الفرق.. <span>والمهارات تصنع النجاح</span></h1>
+<div class="tblock"><div class="t1">مهارات النجاح</div><i class="swoosh"></i><div class="t2">تعلم <b>•</b> تطور <b>•</b> استثمر</div><div class="t3">معرفة تصنع الفرق... ومهارات تصنع النجاح</div></div>
 <p class="hsub">منصة عربية متكاملة للتعلم وتطوير الذات واكتساب المهارات وبناء مستقبل أفضل.</p>
 <div class="hpills"><a class="hp g" href="self-growth.html">التطوير الذاتي</a><a class="hp b" href="skills.html">المهارات</a><a class="hp p" href="cat-money.html">المال والاستثمار</a></div></div></div>
 <div class="himg"><img src="assets/hero.jpg" alt="Self Growth: نجاح وتوازن في الحياة" width="635" height="475"></div>
