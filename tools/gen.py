@@ -75,6 +75,7 @@ def foot():
 <nav class="flinks"><a href="index.html">الرئيسية</a><a href="about.html">من نحن</a><a href="faq.html">الأسئلة الشائعة</a><a href="privacy.html">سياسة الخصوصية</a></nav>
 </div><p class="copy">© {datetime.date.today().year} Self Growth · مهارات النجاح</p></footer>
 <script src="assets/app.js" defer></script>
+<script data-goatcounter="https://skillsself.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>'''
 def vcard(i,badge=False,extra=False):
     inner=vcard0(i,badge)
@@ -183,6 +184,7 @@ faq=[('ما هي Self Growth؟','قناة يوتيوب تقدم محتوى في 
 page('faq.html','الأسئلة الشائعة',''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in faq))
 page('privacy.html','سياسة الخصوصية','''<p>نحترم خصوصيتك. هذا الموقع ثابت ولا يطلب منك إنشاء حساب ولا يجمع بياناتك الشخصية، ولا يعرض نماذج اشتراك أو تعليقات.</p>
 <h2>الصور والمقاطع</h2><p>تُحمّل صور المقاطع المصغرة من خوادم يوتيوب. عند الضغط على أي مقطع تنتقل إلى يوتيوب، وتسري هناك سياسة الخصوصية الخاصة بيوتيوب.</p>
+<h2>إحصائيات الزيارات</h2><p>نستخدم أداة إحصائيات بسيطة تحافظ على الخصوصية (GoatCounter) لمعرفة عدد الزيارات فقط. لا تستخدم ملفات تعريف الارتباط ولا تخزّن بيانات شخصية.</p>
 <h2>روابط خارجية</h2><p>يحتوي الموقع على روابط إلى يوتيوب وفيسبوك. نحن غير مسؤولين عن سياسات الخصوصية في المواقع الخارجية.</p>
 <h2>محتوى الاستثمار</h2><p>المحتوى المتعلق بالأسهم والاستثمار تعليمي فقط، وليس نصيحة مالية.</p>''')
 w('404.html',head('الصفحة غير موجودة | Self Growth','404','')+'<main class="wrap prose" style="text-align:center"><h1>الصفحة غير موجودة</h1><p><a class="btn" href="index.html">العودة للرئيسية</a></p></main>'+foot())
