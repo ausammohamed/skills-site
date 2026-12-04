@@ -104,9 +104,11 @@ feat=[('<svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke-width
 h=head('Self Growth | طور مهاراتك وحقق أهدافك','محتوى ملهم ومفيد يساعدك على تطوير الذات وتحقيق التوازن بين العمل والحياة.','index.html')
 h+=f'''<main>
 <section class="hero"><div class="wrap herow">
-<div class="htxt"><p class="eyebrow">معاً نحو حياة أفضل ..</p><h1>طور مهاراتك<br><span>وحقق أهدافك</span></h1>
-<p class="lead">محتوى ملهم ومفيد يساعدك على تطوير الذات، وتحقيق التوازن بين العمل والحياة.</p>
-<a class="btn" href="#cats">ابدأ الآن ◀</a></div>
+<div class="htxt"><div class="hcard"><span class="hcap" aria-hidden="true"><svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M32 10 4 24l28 14 28-14z" fill="#f5b014" stroke="#d99a0b" stroke-width="2"/><path d="M16 32v12c0 5 7 9 16 9s16-4 16-9V32L32 42z" fill="#e0a010" stroke="#d99a0b" stroke-width="2"/><path d="M58 26v16" stroke="#f5b014" stroke-width="3"/><circle cx="58" cy="45" r="3" fill="#f5b014"/></svg></span>
+<p class="hbrand" dir="ltr">SUCCESS SKILLS</p>
+<h1>المعرفة تصنع الفرق.. <span>والمهارات تصنع النجاح</span></h1>
+<p class="hsub">منصة عربية متكاملة للتعلم وتطوير الذات واكتساب المهارات وبناء مستقبل أفضل.</p>
+<div class="hpills"><a class="hp g" href="self-growth.html">التطوير الذاتي</a><a class="hp b" href="skills.html">المهارات</a><a class="hp p" href="cat-money.html">المال والاستثمار</a></div></div></div>
 <div class="himg"><img src="assets/hero.jpg" alt="Self Growth: نجاح وتوازن في الحياة" width="635" height="475"></div>
 </div></section>
 <div class="wrap"><ul class="feat">{''.join(f'<li><span class="fi">{a}</span><span>{b}</span></li>' for a,b in feat)}</ul></div>
