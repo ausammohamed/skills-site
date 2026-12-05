@@ -41,7 +41,7 @@ def dur(d):
     return f"{h}:{m:02d}:{s:02d}" if h else f"{m}:{s:02d}"
 YT_ICON='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg>'
 FB_ICON='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.5 1.600-1.500h1.700V3.400c-.3 0-1.300-.1-2.400-.1-2.400 0-4 1.400-4 4.100v2.400H7.700V13h2.700v8z"/></svg>'
-NAV=[('index.html','الرئيسية'),('skills.html','المهارات'),('self-growth.html','التطوير الذاتي'),('life-success.html','النجاح في الحياة'),('about.html','من نحن')]
+NAV=[('index.html','الرئيسية'),('categories.html','الأقسام'),('skills.html','المهارات'),('self-growth.html','التطوير الذاتي'),('life-success.html','النجاح في الحياة'),('about.html','من نحن')]
 def head(title,desc,active,path='',base=False):
     BASE='<base href="../">' if base else ''
     nav=''.join(f'<a href="{h}"{" class=on aria-current=page" if h==active else ""}>{t}</a>' for h,t in NAV)
@@ -169,6 +169,15 @@ def hub(fn,title,sub,cats):
 hub('skills.html','المهارات','مهارات عملية في الوقت والتركيز، والمبيعات والتسويق، والإدارة والوظيفة، والعقارات.',['time','sales','mgmt','realestate'])
 hub('self-growth.html','التطوير الذاتي','افهم نفسك وطوّر تفكيرك وابدأ التغيير من الداخل.',['psych','success'])
 hub('life-success.html','النجاح في الحياة','المال والاستثمار وبناء حياة أكثر أماناً واستقراراً.',['money','stocks'])
+# ---- categories page (image cards, most videos first)
+def pcard(c):
+    n,s=CATINFO[c]; v=cnt[c]['V']
+    return (f'<a class="pcard" href="cat-{c}.html" style="--c:{COL[c]}"><img src="assets/cat-{c}.jpg" alt="{n}" loading="lazy" width="433" height="272">'
+      f'<span class="pb"><span class="pn">{v} فيديو</span><span class="go">←</span></span></a>')
+_p=head('الأقسام | Self Growth','اختر القسم اللي يناسبك وابدأ التعلم','categories.html')
+_p+=f'''<main class="wrap"><div class="phead"><h1>الأقسام</h1><p>اختر القسم اللي يناسبك وابدأ التعلم</p></div>
+<div class="pgrid">{''.join(pcard(c) for c in sorted(ORDER,key=lambda c:-cnt[c]['V']))}</div></main>'''+foot()
+w('categories.html',_p)
 # ---- static pages
 def page(fn,title,body,active=''):
     w(fn,head(f'{title} | Self Growth',title,active)+f'<main class="wrap prose"><h1>{title}</h1>{body}</main>'+foot())
