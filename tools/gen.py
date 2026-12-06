@@ -41,9 +41,21 @@ def dur(d):
     return f"{h}:{m:02d}:{s:02d}" if h else f"{m}:{s:02d}"
 YT_ICON='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg>'
 FB_ICON='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.5 1.600-1.500h1.700V3.400c-.3 0-1.300-.1-2.400-.1-2.400 0-4 1.400-4 4.100v2.400H7.700V13h2.700v8z"/></svg>'
+SITE='https://ausammohamed.github.io/skills-site/'
+SHARE_ICON='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>'
+def shbtn(u,t,img=None,label='مشاركة',cls='',aria=None):
+    c='shbtn'+((' '+cls) if cls else '')
+    aria=aria or label or 'مشاركة'
+    return (f'<button type="button" class="{c}" data-share data-url="{E(u)}" data-title="{E(t)}"'
+      +(f' data-img="{E(img)}"' if img else '')
+      +f' aria-label="{E(aria)}">{SHARE_ICON}'
+      +(f'<span>{E(label)}</span>' if label else '')+'</button>')
+SITE_SHARE=shbtn(SITE,'مهارات النجاح | Self Growth',SITE+'assets/logo.png',None,'icon','مشاركة الموقع')
 NAV=[('index.html','الرئيسية'),('categories.html','الأقسام'),('skills.html','المهارات'),('self-growth.html','التطوير الذاتي'),('life-success.html','النجاح في الحياة'),('about.html','من نحن')]
-def head(title,desc,active,path='',base=False):
+def head(title,desc,active,path='',base=False,img=None,imgw=1200,imgh=630,ogtype='website'):
     BASE='<base href="../">' if base else ''
+    CANON=SITE+path if path else SITE
+    IMG=img or (SITE+'assets/og.jpg')
     nav=''.join(f'<a href="{h}"{" class=on aria-current=page" if h==active else ""}>{t}</a>' for h,t in NAV)
     return f'''<!doctype html>
 <html lang="ar" dir="rtl">
@@ -53,9 +65,21 @@ def head(title,desc,active,path='',base=False):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
+<link rel="canonical" href="{CANON}">
+<meta property="og:type" content="{ogtype}">
+<meta property="og:site_name" content="Self Growth">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:url" content="{CANON}">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
-<meta property="og:image" content="assets/logo.png">
+<meta property="og:image" content="{IMG}">
+<meta property="og:image:width" content="{imgw}">
+<meta property="og:image:height" content="{imgh}">
+<meta property="og:image:alt" content="Self Growth - مهارات النجاح">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{E(title)}">
+<meta name="twitter:description" content="{E(desc)}">
+<meta name="twitter:image" content="{IMG}">
 <link rel="icon" href="assets/favicon.png">
 <link rel="stylesheet" href="assets/style.css">
 <script>document.documentElement.className+=' js'</script>
@@ -65,7 +89,7 @@ def head(title,desc,active,path='',base=False):
 <a class="brand" href="index.html" aria-label="الرئيسية"><img src="assets/logo.png" alt="Self Growth" width="52" height="52"><span class="bname">مهارات النجاح</span></a>
 <button class="burger" aria-label="القائمة" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
 <nav id="nav" class="nav">{nav}</nav>
-<div class="soc"><a href="{FB}" target="_blank" rel="noopener noreferrer" class="fb" aria-label="فيسبوك">{FB_ICON}</a><a href="{CH}" target="_blank" rel="noopener noreferrer" class="yt" aria-label="يوتيوب">{YT_ICON}</a></div>
+<div class="soc"><a href="{FB}" target="_blank" rel="noopener noreferrer" class="fb" aria-label="فيسبوك">{FB_ICON}</a><a href="{CH}" target="_blank" rel="noopener noreferrer" class="yt" aria-label="يوتيوب">{YT_ICON}</a>{SITE_SHARE}</div>
 </div></header>
 '''
 def foot():
@@ -78,9 +102,12 @@ def foot():
 </body></html>'''
 def vcard(i,badge=False,extra=False):
     inner=vcard0(i,badge)
+    sh=shbtn(url(i),i['t'],thumb(i),'مشاركة',aria='مشاركة الفيديو')
     if i['k']=='V' and not badge and i['id'] in DESC:
-        return f'<div class="vw{" extra" if extra else ""}">'+inner+f'<a class="dlink" href="v/{i["id"]}.html">الوصف والتفاصيل</a></div>'
-    return inner.replace('class="vcard','class="vcard extra',1) if extra else inner
+        foot=f'<div class="vfoot"><a class="dlink" href="v/{i["id"]}.html">الوصف والتفاصيل</a>{sh}</div>'
+        return f'<div class="vw{" extra" if extra else ""}">'+inner+foot+'</div>'
+    foot=f'<div class="vfoot">{sh}</div>'
+    return f'<div class="vc{" extra" if extra else ""}">'+inner+foot+'</div>'
 def vcard0(i,badge=False):
     cls='vcard short' if i['k']=='S' else 'vcard'
     d=dur(i['d']) if i['k']=='V' else ''
@@ -127,7 +154,7 @@ def tabs(c):
     return vs,ss,grid
 for c in ORDER:
     n,_=CATINFO[c]; vs,ss,grid=tabs(c)
-    p=head(f'{n} | Self Growth',f'مقاطع {n} من قناة Self Growth على يوتيوب.','')
+    p=head(f'{n} | Self Growth',f'مقاطع {n} من قناة Self Growth على يوتيوب.','',path=f'cat-{c}.html')
     p+=f'''<main class="wrap catpage" style="--c:{COL[c]}"><nav class="crumb"><a href="index.html">الرئيسية</a> / <span>{n}</span></nav>
 <div class="chead"><img src="assets/cat-{c}.jpg" alt="" width="433" height="272"><div><h1>{n}</h1><p>{len(vs)} فيديو · {len(ss)} شورت</p></div></div>
 <div class="tabs" role="tablist"><button class="tab on" data-tab="v{c}" role="tab">الفيديوهات ({len(vs)})</button><button class="tab" data-tab="s{c}" role="tab">الشورتس ({len(ss)})</button></div>
@@ -151,15 +178,15 @@ def fmt(d):
 for i in items:
     if i['k']!='V' or i['id'] not in DESC: continue
     n,_=CATINFO[i['c']]
-    p=head(f"{i['t']} | Self Growth",DESC[i['id']].split('\n')[0][:150],'',base=True)
+    p=head(f"{i['t']} | Self Growth",DESC[i['id']].split('\n')[0][:150],'',base=True,path=f"v/{i['id']}.html",img=f"https://i.ytimg.com/vi/{i['id']}/hqdefault.jpg",imgw=480,imgh=360,ogtype='video.other')
     p+=f'''<main class="wrap vpage" style="--c:{COL[i['c']]}"><nav class="crumb"><a href="index.html">الرئيسية</a> / <a href="cat-{i['c']}.html">{n}</a> / <span>تفاصيل الفيديو</span></nav>
 <article class="vdetail"><a class="vthumb" href="{url(i)}" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/{i['id']}/hqdefault.jpg" alt="" width="480" height="360"><span class="play on" aria-hidden="true"></span></a>
 <div class="vinfo"><h1>{E(i['t'])}</h1><div class="vdesc">{fmt(DESC[i['id']])}</div>
-<a class="btn yt" href="{url(i)}" target="_blank" rel="noopener noreferrer">▶ شاهد على يوتيوب</a></div></article></main>'''+foot()
+<div class="vbtns"><a class="btn yt" href="{url(i)}" target="_blank" rel="noopener noreferrer">▶ شاهد على يوتيوب</a>{shbtn(url(i),i['t'],thumb(i),'مشاركة',cls='lg',aria='مشاركة الفيديو')}</div></div></article></main>'''+foot()
     open(f"v/{i['id']}.html",'w',encoding='utf8').write(p)
 # ---- hubs
 def hub(fn,title,sub,cats):
-    p=head(f'{title} | Self Growth',sub,fn)
+    p=head(f'{title} | Self Growth',sub,fn,path=fn)
     pool=[i for i in items if i['c'] in cats and i['k']=='V'][:12]
     p+=f'''<main class="wrap"><div class="phead"><h1>{title}</h1><p>{sub}</p></div>
 <div class="cgrid hubgrid">{''.join(catcard(c) for c in cats)}</div>
@@ -179,7 +206,7 @@ _p+=f'''<main class="wrap"><div class="phead"><h1>الأقسام</h1><p>اختر
 w('categories.html',_p)
 # ---- static pages
 def page(fn,title,body,active=''):
-    w(fn,head(f'{title} | Self Growth',title,active)+f'<main class="wrap prose"><h1>{title}</h1>{body}</main>'+foot())
+    w(fn,head(f'{title} | Self Growth',title,active,path=fn)+f'<main class="wrap prose"><h1>{title}</h1>{body}</main>'+foot())
 page('about.html','من نحن',f'''<p>Self Growth قناة على يوتيوب بعنوان «مهارات النجاح»، تقدم محتوى مبسطاً في تطوير الذات، والنجاح، وإدارة الوقت والتركيز، والمبيعات والتواصل، والمال والاستثمار، والعقارات.</p>
 <p>هدفنا أن نقدم أفكاراً عملية بلغة سهلة تساعدك على تحقيق التوازن بين العمل والحياة. تضم القناة حالياً {TV} فيديو و{TS} شورت.</p>
 <p>هذا الموقع واجهة تنظم محتوى القناة حسب المجال. كل مقطع يفتح على يوتيوب في صفحة جديدة.</p>
@@ -196,6 +223,6 @@ page('privacy.html','سياسة الخصوصية','''<p>نحترم خصوصيت�
 <h2>إحصائيات الزيارات</h2><p>نستخدم أداة إحصائيات بسيطة تحافظ على الخصوصية (GoatCounter) لمعرفة عدد الزيارات فقط. لا تستخدم ملفات تعريف الارتباط ولا تخزّن بيانات شخصية.</p>
 <h2>روابط خارجية</h2><p>يحتوي الموقع على روابط إلى يوتيوب وفيسبوك. نحن غير مسؤولين عن سياسات الخصوصية في المواقع الخارجية.</p>
 <h2>محتوى الاستثمار</h2><p>المحتوى المتعلق بالأسهم والاستثمار تعليمي فقط، وليس نصيحة مالية.</p>''')
-w('404.html',head('الصفحة غير موجودة | Self Growth','404','')+'<main class="wrap prose" style="text-align:center"><h1>الصفحة غير موجودة</h1><p><a class="btn" href="index.html">العودة للرئيسية</a></p></main>'+foot())
+w('404.html',head('الصفحة غير موجودة | Self Growth','404','',path='404.html')+'<main class="wrap prose" style="text-align:center"><h1>الصفحة غير موجودة</h1><p><a class="btn" href="index.html">العودة للرئيسية</a></p></main>'+foot())
 json.dump(dict(cnt=cnt,latest=[i['id'] for i in latest],items=len(items),unt=UNT),open('/tmp/summary.json','w'))
 print(cnt,len(items),UNT,[i['t'][:30] for i in latest])
