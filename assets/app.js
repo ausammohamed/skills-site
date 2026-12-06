@@ -30,18 +30,23 @@ var ITEMS=[
  {k:'cp',n:'نسخ الرابط',c:'#f5b014',s:COPY,copy:1}
 ];
 var sheetEl=null,lastFocus=null;
-function link(k,u,t,img){
- var eu=encodeURIComponent(u),et=encodeURIComponent(t);
+var SITE_NAME='موقع قناة النجاح';
+var SITE_TAG='كل مهارة تقرّبك من هدفك.. وكل فكرة تفتح لك طريقًا.. اصنع فرصتك بنفسك.';
+function site(s,b){return (b?'*'+SITE_NAME+'*':SITE_NAME)+'\n'+SITE_TAG+'\n'+s}
+function block(u,t,s,b){return s?(t+'\n'+u+'\n'+site(s,b)):(t+' '+u)}
+function note(t,s,b){return s?(t+'\n'+site(s,b)):t}
+function link(k,u,t,img,s){
+ var eu=encodeURIComponent(u),et=encodeURIComponent(t),nb=encodeURIComponent(note(t,s,true)),np=encodeURIComponent(note(t,s,false));
  switch(k){
-  case 'wa': return 'https://wa.me/?text='+encodeURIComponent(t+' '+u);
+  case 'wa': return 'https://wa.me/?text='+encodeURIComponent(block(u,t,s,true));
   case 'fb': return 'https://www.facebook.com/sharer/sharer.php?u='+eu;
   case 'ms': return 'fb-messenger://share/?link='+eu;
-  case 'tg': return 'https://t.me/share/url?url='+eu+'&text='+et;
-  case 'x': return 'https://twitter.com/intent/tweet?url='+eu+'&text='+et;
+  case 'tg': return 'https://t.me/share/url?url='+eu+'&text='+np;
+  case 'x': return 'https://twitter.com/intent/tweet?url='+eu+'&text='+np;
   case 'in': return 'https://www.linkedin.com/sharing/share-offsite/?url='+eu;
-  case 'em': return 'mailto:?subject='+et+'&body='+encodeURIComponent(t+'\n'+u);
-  case 'sms': return 'sms:?&body='+encodeURIComponent(t+' '+u);
-  case 'pin': return 'https://pinterest.com/pin/create/button/?url='+eu+'&description='+et+(img?'&media='+encodeURIComponent(img):'');
+  case 'em': return 'mailto:?subject='+et+'&body='+encodeURIComponent(s?(u+'\n'+site(s,false)):(t+'\n'+u));
+  case 'sms': return 'sms:?&body='+encodeURIComponent(block(u,t,s,false));
+  case 'pin': return 'https://pinterest.com/pin/create/button/?url='+eu+'&description='+np+(img?'&media='+encodeURIComponent(img):'');
   case 'rd': return 'https://www.reddit.com/submit?url='+eu+'&title='+et;
  }
  return u;
@@ -83,44 +88,44 @@ function build(){
  document.body.appendChild(d);
  return d;
 }
-function fill(u,t,img){
- var g=sheetEl.querySelector('.shgrid'),i,it,el;
+function fill(u,t,img,s){
+ var g=sheetEl.querySelector('.shgrid'),i,it,el,cp=s?block(u,t,s,true):u;
  g.innerHTML='';
  for(i=0;i<ITEMS.length;i++){
   it=ITEMS[i];
   if(it.copy){el=document.createElement('button');el.type='button';}
   else{
    el=document.createElement('a');
-   el.href=link(it.k,u,t,img);
+   el.href=link(it.k,u,t,img,s);
    el.rel='noopener noreferrer';
    if(it.k!=='em'&&it.k!=='sms'&&it.k!=='ms') el.target='_blank';
   }
   el.className='sho';
   el.innerHTML='<i style="background:'+it.c+(it.copy?';color:#0d2257':'')+'">'+it.s+'</i><span>'+it.n+'</span>';
-  if(it.copy){el.addEventListener('click',function(){doCopy(u,this)});}
+  if(it.copy){el.addEventListener('click',function(){doCopy(cp,this)});}
   else{el.addEventListener('click',function(){setTimeout(close,120)});}
   g.appendChild(el);
  }
 }
-function openSheet(u,t,img){
+function openSheet(u,t,img,s){
  if(!sheetEl) sheetEl=build();
  sheetEl.className='shade';
  sheetEl.querySelector('.shurl').textContent=u;
- fill(u,t,img);
+ fill(u,t,img,s);
  sheetEl.hidden=false;
  document.body.classList.add('shopen');
  var x=sheetEl.querySelector('.shx');
  if(x) x.focus();
 }
-function share(u,t,img){
+function share(u,t,img,s){
  if(navigator.share){
   try{
-   var p=navigator.share({title:t,url:u});
-   if(p&&p.then){p.then(function(){},function(err){if(err&&err.name==='AbortError')return;openSheet(u,t,img)});return;}
+   var p=s?navigator.share({title:t,text:block(u,t,s,true)}):navigator.share({title:t,url:u});
+   if(p&&p.then){p.then(function(){},function(err){if(err&&err.name==='AbortError')return;openSheet(u,t,img,s)});return;}
    return;
   }catch(e){}
  }
- openSheet(u,t,img);
+ openSheet(u,t,img,s);
 }
 document.addEventListener('click',function(ev){
  var el=ev.target;
@@ -131,7 +136,8 @@ document.addEventListener('click',function(ev){
  var u=el.getAttribute('data-url')||location.href;
  var t=el.getAttribute('data-title')||document.title;
  var img=el.getAttribute('data-img')||'';
- share(u,t,img);
+ var s=el.getAttribute('data-site')||'';
+ share(u,t,img,s);
 });
 document.addEventListener('keydown',function(ev){
  if((ev.key==='Escape'||ev.keyCode===27)&&sheetEl&&!sheetEl.hidden){ev.preventDefault();close();}
