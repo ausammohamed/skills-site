@@ -11,6 +11,29 @@
  </author>
  <published>2025-08-09T07:04:10+00:00</published>
  <entry>
+  <id>yt:video:9Ve95kH5dJo</id>
+  <yt:videoId>9Ve95kH5dJo</yt:videoId>
+  <yt:channelId>UCBpXO_QXhs6gbZEiXtR7Z6g</yt:channelId>
+  <title>«أول 1000 جنيه استثمار: تبدأ منين؟»</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/9Ve95kH5dJo"/>
+  <author>
+   <name>مهارات النجاح</name>
+   <uri>https://www.youtube.com/channel/UCBpXO_QXhs6gbZEiXtR7Z6g</uri>
+  </author>
+  <published>2026-12-06T19:00:11+00:00</published>
+  <updated>2026-12-06T19:00:12+00:00</updated>
+  <media:group>
+   <media:title>«أول 1000 جنيه استثمار: تبدأ منين؟»</media:title>
+   <media:content url="https://www.youtube.com/v/9Ve95kH5dJo?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i2.ytimg.com/vi/9Ve95kH5dJo/hqdefault.jpg" width="480" height="360"/>
+   <media:description></media:description>
+   <media:community>
+    <media:starRating count="0" average="0.00" min="1" max="5"/>
+    <media:statistics views="1"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
   <id>yt:video:LDcYEYm6iV4</id>
   <yt:videoId>LDcYEYm6iV4</yt:videoId>
   <yt:channelId>UCBpXO_QXhs6gbZEiXtR7Z6g</yt:channelId>
@@ -75,7 +98,7 @@
    <media:description></media:description>
    <media:community>
     <media:starRating count="0" average="0.00" min="1" max="5"/>
-    <media:statistics views="0"/>
+    <media:statistics views="4"/>
    </media:community>
   </media:group>
  </entry>
@@ -310,7 +333,7 @@
    <media:description></media:description>
    <media:community>
     <media:starRating count="0" average="0.00" min="1" max="5"/>
-    <media:statistics views="6"/>
+    <media:statistics views="7"/>
    </media:community>
   </media:group>
  </entry>
@@ -357,29 +380,6 @@
    <media:community>
     <media:starRating count="0" average="0.00" min="1" max="5"/>
     <media:statistics views="7"/>
-   </media:community>
-  </media:group>
- </entry>
- <entry>
-  <id>yt:video:hzAfS_lYZCs</id>
-  <yt:videoId>hzAfS_lYZCs</yt:videoId>
-  <yt:channelId>UCBpXO_QXhs6gbZEiXtR7Z6g</yt:channelId>
-  <title>الجملة اللي بتخلي العميل يقول أه</title>
-  <link rel="alternate" href="https://www.youtube.com/shorts/hzAfS_lYZCs"/>
-  <author>
-   <name>مهارات النجاح</name>
-   <uri>https://www.youtube.com/channel/UCBpXO_QXhs6gbZEiXtR7Z6g</uri>
-  </author>
-  <published>2026-12-03T19:00:00+00:00</published>
-  <updated>2026-12-03T19:00:00+00:00</updated>
-  <media:group>
-   <media:title>الجملة اللي بتخلي العميل يقول أه</media:title>
-   <media:content url="https://www.youtube.com/v/hzAfS_lYZCs?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
-   <media:thumbnail url="https://i1.ytimg.com/vi/hzAfS_lYZCs/hqdefault.jpg" width="480" height="360"/>
-   <media:description></media:description>
-   <media:community>
-    <media:starRating count="0" average="0.00" min="1" max="5"/>
-    <media:statistics views="16"/>
    </media:community>
   </media:group>
  </entry>
