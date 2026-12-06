@@ -43,11 +43,12 @@ YT_ICON='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><pat
 FB_ICON='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.5 1.600-1.500h1.700V3.400c-.3 0-1.300-.1-2.400-.1-2.400 0-4 1.400-4 4.100v2.400H7.700V13h2.700v8z"/></svg>'
 SITE='https://ausammohamed.github.io/skills-site/'
 SHARE_ICON='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>'
-def shbtn(u,t,img=None,label='مشاركة',cls='',aria=None):
+def shbtn(u,t,img=None,label='مشاركة',cls='',aria=None,site=None):
     c='shbtn'+((' '+cls) if cls else '')
     aria=aria or label or 'مشاركة'
     return (f'<button type="button" class="{c}" data-share data-url="{E(u)}" data-title="{E(t)}"'
       +(f' data-img="{E(img)}"' if img else '')
+      +(f' data-site="{E(site)}"' if site else '')
       +f' aria-label="{E(aria)}">{SHARE_ICON}'
       +(f'<span>{E(label)}</span>' if label else '')+'</button>')
 SITE_SHARE=shbtn(SITE,'مهارات النجاح | Self Growth',SITE+'assets/logo.png',None,'icon','مشاركة الموقع')
@@ -102,7 +103,7 @@ def foot():
 </body></html>'''
 def vcard(i,badge=False,extra=False):
     inner=vcard0(i,badge)
-    sh=shbtn(url(i),i['t'],thumb(i),'مشاركة',aria='مشاركة الفيديو')
+    sh=shbtn(url(i),i['t'],thumb(i),'مشاركة',aria='مشاركة الفيديو',site=SITE)
     if i['k']=='V' and not badge and i['id'] in DESC:
         foot=f'<div class="vfoot"><a class="dlink" href="v/{i["id"]}.html">الوصف والتفاصيل</a>{sh}</div>'
         return f'<div class="vw{" extra" if extra else ""}">'+inner+foot+'</div>'
@@ -182,7 +183,7 @@ for i in items:
     p+=f'''<main class="wrap vpage" style="--c:{COL[i['c']]}"><nav class="crumb"><a href="index.html">الرئيسية</a> / <a href="cat-{i['c']}.html">{n}</a> / <span>تفاصيل الفيديو</span></nav>
 <article class="vdetail"><a class="vthumb" href="{url(i)}" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/{i['id']}/hqdefault.jpg" alt="" width="480" height="360"><span class="play on" aria-hidden="true"></span></a>
 <div class="vinfo"><h1>{E(i['t'])}</h1><div class="vdesc">{fmt(DESC[i['id']])}</div>
-<div class="vbtns"><a class="btn yt" href="{url(i)}" target="_blank" rel="noopener noreferrer">▶ شاهد على يوتيوب</a>{shbtn(url(i),i['t'],thumb(i),'مشاركة',cls='lg',aria='مشاركة الفيديو')}</div></div></article></main>'''+foot()
+<div class="vbtns"><a class="btn yt" href="{url(i)}" target="_blank" rel="noopener noreferrer">▶ شاهد على يوتيوب</a>{shbtn(url(i),i['t'],thumb(i),'مشاركة',cls='lg',aria='مشاركة الفيديو',site=SITE)}</div></div></article></main>'''+foot()
     open(f"v/{i['id']}.html",'w',encoding='utf8').write(p)
 # ---- hubs
 def hub(fn,title,sub,cats):
