@@ -15,6 +15,8 @@ CATINFO={
 }
 COL={'money':'#f5b014','success':'#f97316','stocks':'#16a34a','time':'#0ea5e9','sales':'#ec4899','psych':'#8b5cf6','mgmt':'#0891b2','realestate':'#ca8a04'}
 ORDER=['money','success','stocks','time','sales','psych','mgmt','realestate']
+FIT={'المال والثروة والدخل': 4.73, 'النجاح والتحفيز والتغيير': 4.26, 'البورصة والأسهم': 5.9, 'التركيز والوقت والعادات': 4.16, 'التسويق والمبيعات والتواصل': 3.51, 'فهم النفس والتفكير': 4.88, 'الإدارة والقيادة والوظيفة': 3.99, 'العقارات': 8.24}
+CBAND_CSS='.cimg{container-type:inline-size}.cband{position:absolute;top:78.3%;bottom:2.8%;left:27.5%;right:21.5%;display:flex;align-items:center;justify-content:center;background:linear-gradient(#12336f,#08204f);color:#fff;font-weight:800;font-size:15px;font-size:6cqw;line-height:1;border-radius:6px;white-space:nowrap;overflow:hidden}'
 DESC={d['id']:d['desc'] for d in json.load(open('descriptions.json'))}
 items=[]; seen=set()
 for f,k in (('videos.json','V'),('shorts.json','S')):
@@ -84,6 +86,7 @@ def head(title,desc,active,path='',base=False,img=None,imgw=1200,imgh=630,ogtype
 <meta name="twitter:image" content="{IMG}">
 <link rel="icon" href="assets/favicon.png">
 <link rel="stylesheet" href="assets/style.css">
+<style>{CBAND_CSS}</style>
 <script>document.documentElement.className+=' js'</script>
 </head>
 <body>
@@ -123,7 +126,7 @@ def vcard0(i,badge=False):
       +f'</span><span class="tt">{E(i["t"])}</span></a>')
 def catcard(c):
     n,s=CATINFO[c]; v,sh=cnt[c]['V'],cnt[c]['S']
-    return (f'<a class="ccard" href="cat-{c}.html" style="--c:{COL[c]}"><span class="cimg"><img src="assets/cat-{c}.jpg" alt="" loading="lazy" width="433" height="272"><span class="cnt">{v+sh} مقطع</span><img class="clogo" src="assets/logo.png" alt="" width="34" height="34"></span>'
+    return (f'<a class="ccard" href="cat-{c}.html" style="--c:{COL[c]}"><span class="cimg"><img src="assets/cat-{c}.jpg" alt="" loading="lazy" width="433" height="272"><span class="cnt">{v+sh} مقطع</span><span class="cband" style="font-size:{FIT.get(n,5.0):.2f}cqw">{n}</span><img class="clogo" src="assets/logo.png" alt="" width="34" height="34"></span>'
       f'<span class="cbody"><span class="cinfo"><strong>{n}</strong><small>{v} فيديو · {sh} شورت</small></span><span class="go">←</span></span></a>')
 def w(name,s): open(name,'w',encoding='utf8').write(s)
 TV,TS=NV,NS
