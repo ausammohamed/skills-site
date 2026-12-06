@@ -55,7 +55,7 @@ def shbtn(u,t,img=None,label='مشاركة',cls='',aria=None,site=None):
       +f' aria-label="{E(aria)}">{SHARE_ICON}'
       +(f'<span>{E(label)}</span>' if label else '')+'</button>')
 SITE_SHARE=shbtn(SITE,'مهارات النجاح | Self Growth',SITE+'assets/logo.png',None,'icon','مشاركة الموقع')
-NAV=[('index.html','الرئيسية'),('categories.html','الأقسام'),('shorts.html','الشورتس'),('skills.html','المهارات'),('self-growth.html','التطوير الذاتي'),('life-success.html','النجاح في الحياة'),('about.html','من نحن')]
+NAV=[('index.html','الرئيسية'),('categories.html','الأقسام'),('start.html','ابدأ من هنا'),('videos.html','الفيديوهات'),('shorts.html','الشورتس'),('skills.html','المهارات'),('self-growth.html','التطوير الذاتي'),('life-success.html','النجاح في الحياة'),('about.html','من نحن')]
 def head(title,desc,active,path='',base=False,img=None,imgw=1200,imgh=630,ogtype='website'):
     BASE='<base href="../">' if base else ''
     CANON=SITE+path if path else SITE
@@ -212,6 +212,24 @@ _p=head('الأقسام | Self Growth','اختر القسم اللي يناسب�
 _p+=f'''<main class="wrap"><div class="phead"><h1>الأقسام</h1><p>اختر القسم اللي يناسبك وابدأ التعلم</p></div>
 <div class="pgrid">{''.join(pcard(c) for c in sorted(ORDER,key=lambda c:-cnt[c]['V']))}</div></main>'''+foot()
 w('categories.html',_p)
+# ---- start here page
+startpicks=[i for i in items if i['id']=='m2Me4yQt6ws'][:1]
+for _c in ('money','time'):
+    for _i in items:
+        if _i['c']==_c and _i['k']=='V' and _i['id'] in DESC:
+            startpicks.append(_i); break
+sp0=head('ابدأ من هنا | Self Growth','من أول فيديو: القناة دي بتقدم إيه، ومين هي موجهة له، وأول تلات فيديوهات تبدأ بيهم.','start.html',path='start.html')
+sp0+='<main class="wrap"><div class="phead"><h1>ابدأ من هنا</h1><p>لو دي أول مرة تدخل القناة، السطور دي هتختصر عليك الطريق.</p></div>'
+sp0+='<div class="prose"><p>القناة دي للي عايز يطوّر نفسه ويبني حياته بخطوات عملية، مش كلام تحفيز وخلاص.</p>'
+sp0+='<p>فيها 8 مجالات: المال والاستثمار، البورصة والأسهم، الوقت والتركيز، المبيعات والتواصل، فهم النفس، الإدارة والوظيفة، العقارات، والنجاح.</p>'
+sp0+='<p>كل فيديو فكرة واحدة تقدر تطبقها النهاردة، والشورتس فكرة أسرع في أقل من دقيقة.</p>'
+sp0+='<p>ولو أول مرة، ابدأ بالتلاتة دول بالترتيب.</p></div>'
+sp0+='<h2 class="sec"><span>أول تلات فيديوهات</span></h2><div class="vgrid">'
+sp0+=''.join(vcard(i) for i in startpicks)
+sp0+='</div><p class="note" style="text-align:center;margin-top:26px">بعد كده، افتح <a href="categories.html">الأقسام</a> واختار اللي يهمك تبدأ بيه.</p>'
+sp0+='</main>'+foot()
+w('start.html',sp0)
+
 # ---- static pages
 def page(fn,title,body,active=''):
     w(fn,head(f'{title} | Self Growth',title,active,path=fn)+f'<main class="wrap prose"><h1>{title}</h1>{body}</main>'+foot())
@@ -232,6 +250,14 @@ page('privacy.html','سياسة الخصوصية','''<p>نحترم خصوصيت�
 <h2>روابط خارجية</h2><p>يحتوي الموقع على روابط إلى يوتيوب وفيسبوك. نحن غير مسؤولين عن سياسات الخصوصية في المواقع الخارجية.</p>
 <h2>محتوى الاستثمار</h2><p>المحتوى المتعلق بالأسهم والاستثمار تعليمي فقط، وليس نصيحة مالية.</p>''')
 w('404.html',head('الصفحة غير موجودة | Self Growth','404','',path='404.html')+'<main class="wrap prose" style="text-align:center"><h1>الصفحة غير موجودة</h1><p><a class="btn" href="index.html">العودة للرئيسية</a></p></main>'+foot())
+# ---- videos page
+allV=[i for i in items if i['k']=='V']
+vp=head('الفيديوهات | Self Growth',f'{len(allV)} فيديو في التطوير الذاتي والنجاح والمهارات، الأحدث أولاً.','videos.html',path='videos.html')
+vp+=f'''<main class="wrap"><div class="phead"><h1>الفيديوهات</h1><p>{len(allV)} فيديو، الأحدث أولاً.</p></div>
+<div class="vgrid" id="allvd">{''.join(vcard(i,False,n>=24) for n,i in enumerate(allV))}</div>'''
+if len(allV)>24: vp+='<div class="more"><button class="btn ghost" data-more="allvd">عرض المزيد</button></div>'
+vp+='</main>'+foot()
+w('videos.html',vp)
 # ---- shorts page
 sp=head(f'الشورتس | Self Growth',f'{len(allS)} شورت قصير في التطوير الذاتي والنجاح والمهارات وإدارة الوقت.','shorts.html',path='shorts.html')
 sp+=f'''<main class="wrap"><div class="phead"><h1>الشورتس</h1><p>{len(allS)} شورت قصير، فكرة واحدة في أقل من دقيقة.</p></div>
