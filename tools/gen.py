@@ -651,7 +651,9 @@ PCSS='<style>'+r'''.pwrap{max-width:920px}
 .pintro p{margin:0 0 10px;font-size:14px;line-height:1.85;color:#dbe6ff}
 .pintro p:last-child{margin-bottom:0}
 .plist{display:flex;flex-direction:column;gap:12px}
-.prow{position:relative;display:flex;gap:13px;align-items:center;background:#fff;border:1px solid #dfe9f8;border-radius:18px;padding:15px 16px;text-decoration:none;color:inherit;box-shadow:0 6px 18px rgba(13,34,87,.06);overflow:hidden}
+.prow{position:relative;display:flex;gap:13px;align-items:center;background:#fff;border:1px solid #dfe9f8;border-radius:18px;padding:14px 16px;text-decoration:none;color:inherit;box-shadow:0 6px 18px rgba(13,34,87,.06);overflow:hidden;min-height:104px}
+.pimg{flex:0 0 auto;width:56px;height:56px;border-radius:14px;overflow:hidden;background:var(--pt);border:1px solid var(--pb);display:block}
+.pimg img{display:block;width:100%;height:100%;object-fit:cover}
 .prow:before{content:"";position:absolute;top:0;bottom:0;right:0;width:6px;background:var(--pc)}
 .pnum{flex:0 0 auto;width:46px;height:46px;border-radius:14px;background:var(--pt);color:var(--pc);font-weight:800;font-size:18px;display:grid;place-items:center;border:1px solid var(--pb)}
 .pmain{flex:1;min-width:0}
@@ -669,12 +671,13 @@ PCSS='<style>'+r'''.pwrap{max-width:920px}
 .why{display:flex;gap:10px;background:#fff;border:1px solid #dfe9f8;border-radius:16px;padding:13px 15px;margin-bottom:14px}
 .why b{color:var(--pc);font-size:13px;white-space:nowrap}
 .why span{font-size:13px;color:#42526e;line-height:1.7}
-.rows{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.orow{display:flex;flex-direction:column;gap:7px;background:#fff;border:1px solid #e4ecf9;border-radius:14px;padding:8px;text-decoration:none;color:inherit}
-.oth{position:relative;display:block;border-radius:10px;overflow:hidden;background:#dbe6f7}
-.oth img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
-.op{position:absolute;top:0;bottom:0;left:0;right:0;margin:auto;width:26px;height:26px;border-radius:50%;background:rgba(13,34,87,.72);color:#fff;font-size:10px;display:grid;place-items:center}
-.ott{font-size:12.5px;font-weight:700;color:#12224a;line-height:1.5}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.rows .vw,.rows .vc{height:100%}
+.rows .vfoot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:4px}
+.rows .dlink{font-size:11.5px;padding:2px 0}
+.rows .shbtn{font-size:11px;padding:4px 8px;gap:4px}
+.rows .shbtn svg{width:13px;height:13px}
+.rows .tt{font-size:13px;line-height:1.55}
 .stg{display:flex;align-items:center;gap:9px;margin:20px 0 10px}
 .stg .sl{width:5px;height:20px;border-radius:3px;background:var(--pc);flex:0 0 auto}
 .stg h2{margin:0;font-size:15.5px;color:#0d2257;line-height:1.4}
@@ -683,18 +686,20 @@ PCSS='<style>'+r'''.pwrap{max-width:920px}
 .nextp b{font-size:15px}
 @media(min-width:760px){
  .pintro{padding:34px 32px}.pintro h1{font-size:32px}.pintro p{font-size:15px;max-width:780px}
- .plist{display:grid;grid-template-columns:1fr 1fr;gap:14px}
- .prow{flex-direction:column;align-items:stretch;padding:22px 20px 20px;gap:0}
+ .plist{display:grid;grid-template-columns:1fr 1fr;gap:14px;grid-auto-rows:1fr}
+ .prow{flex-direction:column;align-items:stretch;padding:20px;gap:0;height:100%;min-height:0}
+ .pimg{width:48px;height:48px;margin-bottom:12px;border-radius:12px}
  .prow:before{top:0;bottom:auto;left:0;right:0;height:6px;width:auto}
  .pmain h3{font-size:19px}
  .pmain p{margin-top:7px;font-size:13.5px;min-height:38px}
  .pmeta{margin-top:12px}
  .pgo{position:absolute;top:16px;left:16px;width:30px;height:30px;font-size:16px}
  .phead{padding:26px}.phead h1{font-size:30px}
- .ott{font-size:13.5px}
- .rows{gap:13px}
+ .rows{gap:14px}
+ .rows .tt{font-size:14.5px}
+ .rows .dlink{font-size:13px}
+ .rows .shbtn{font-size:12px;padding:5px 10px}
  .stg{margin:26px 0 12px}.stg h2{font-size:17px}
- .op{width:34px;height:34px;font-size:12px}
 }'''+'</style>'
 PTITLE='مسارات لتطوير مهاراتك وصناعة مستقبلك'
 PP1='اكتشف مجموعة من المسارات المعرفية والعملية التي تساعدك على تطوير قدراتك، وتوسيع خبراتك، واكتساب المهارات اللازمة لتحقيق أهدافك وبناء مستقبل أفضل.'
@@ -718,10 +723,11 @@ def _pitems(p):
 def _pw(name,html_):
     return html_
 _rows=[]
+CATIMG={'self':'success','mind':'psych','time':'time','money':'money','stocks':'stocks','re':'realestate','work':'mgmt','sales':'sales'}
 for p in PATHS:
     p['gl']=_pitems(p); p['n']=sum(len(x) for _,x in p['gl'])
     pt=_tint(p['c'],.90); pb=_tint(p['c'],.72)
-    _rows.append(f'<a class="prow" href="path-{p["slug"]}.html" style="--pc:{p["c"]};--pt:{pt};--pb:{pb}"><span class="pmain"><h3>{p["name"]}</h3><p>{p["d"]}</p><span class="pmeta"><span class="chip c">{p["n"]} فيديو</span></span></span><span class="pgo">←</span></a>')
+    _rows.append(f'<a class="prow" href="path-{p["slug"]}.html" style="--pc:{p["c"]};--pt:{pt};--pb:{pb}"><span class="pimg"><img src="assets/cat-{CATIMG.get(p["slug"],"success")}.jpg" alt="" width="56" height="56" loading="lazy"></span><span class="pmain"><h3>{p["name"]}</h3><p>{p["d"]}</p><span class="pmeta"><span class="chip c">{p["n"]} فيديو</span></span></span><span class="pgo">←</span></a>')
 _first=PATHS[0]['name']
 sp0=head('ابدأ من هنا | Self Growth',PP1,'start.html',path='start.html').replace('</head>',PCSS+'</head>',1)
 sp0+=f'<main class="wrap pwrap"><section class="pintro"><span class="eb">ابدأ من هنا</span><h1>{PTITLE}</h1><p>{PP1}</p><p>{PP2}</p></section><div class="plist">'+''.join(_rows)+f'</div><p class="pend">مش عارف تبدأ منين؟ ابدأ بمسار «{_first}».</p></main>'+foot()
@@ -733,7 +739,7 @@ for k,p in enumerate(PATHS):
         rr+=f'<div class="stg"><span class="sl"></span><h2>{gn}</h2></div><div class="rows">'
         for x in ids:
             i=byid[x]
-            rr+=f'<a class="orow" href="{url(i)}" target="_blank" rel="noopener noreferrer"><span class="oth"><img src="{thumb(i)}" alt="" loading="lazy" width="320" height="180"><span class="op">▶</span></span><span class="ott">{E(i["t"])}</span></a>'
+            rr+=vcard(i)
         rr+='</div>'
     nx=PATHS[(k+1)%len(PATHS)]
     pg=head(p['name']+' | Self Growth',p['d'],'start.html',path='path-'+p['slug']+'.html').replace('</head>',PCSS+'</head>',1)
