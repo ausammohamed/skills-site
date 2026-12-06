@@ -213,22 +213,532 @@ _p+=f'''<main class="wrap"><div class="phead"><h1>الأقسام</h1><p>اختر
 <div class="pgrid">{''.join(pcard(c) for c in sorted(ORDER,key=lambda c:-cnt[c]['V']))}</div></main>'''+foot()
 w('categories.html',_p)
 # ---- start here page
-startpicks=[i for i in items if i['id']=='m2Me4yQt6ws'][:1]
-for _c in ('money','time'):
-    for _i in items:
-        if _i['c']==_c and _i['k']=='V' and _i['id'] in DESC:
-            startpicks.append(_i); break
-sp0=head('ابدأ من هنا | Self Growth','من أول فيديو: القناة دي بتقدم إيه، ومين هي موجهة له، وأول تلات فيديوهات تبدأ بيهم.','start.html',path='start.html')
-sp0+='<main class="wrap"><div class="phead"><h1>ابدأ من هنا</h1><p>لو دي أول مرة تدخل القناة، السطور دي هتختصر عليك الطريق.</p></div>'
-sp0+='<div class="prose"><p>القناة دي للي عايز يطوّر نفسه ويبني حياته بخطوات عملية، مش كلام تحفيز وخلاص.</p>'
-sp0+='<p>فيها 8 مجالات: المال والاستثمار، البورصة والأسهم، الوقت والتركيز، المبيعات والتواصل، فهم النفس، الإدارة والوظيفة، العقارات، والنجاح.</p>'
-sp0+='<p>كل فيديو فكرة واحدة تقدر تطبقها النهاردة، والشورتس فكرة أسرع في أقل من دقيقة.</p>'
-sp0+='<p>ولو أول مرة، ابدأ بالتلاتة دول بالترتيب.</p></div>'
-sp0+='<h2 class="sec"><span>أول تلات فيديوهات</span></h2><div class="vgrid">'
-sp0+=''.join(vcard(i) for i in startpicks)
-sp0+='</div><p class="note" style="text-align:center;margin-top:26px">بعد كده، افتح <a href="categories.html">الأقسام</a> واختار اللي يهمك تبدأ بيه.</p>'
-sp0+='</main>'+foot()
+PATHS=[
+{
+"slug": "self",
+"name": "اكتشف قدراتك واصنع فرصتك",
+"c": "#f97316",
+"d": "الأساس: تعرف إنت فين، تحدد هدفك، وتمشي بانضباط.",
+"why": "بنبدأ بالصورة الكبيرة والهدف، بعدين الانضباط، وبعدها المهارة اللي بتتحاسب عليها.",
+"groups": [
+[
+"ابدأ بالفيديو التعريفي",
+[
+"m2Me4yQt6ws"
+]
+],
+[
+"شوف صورتك الحالية",
+[
+"Vy3S780fe1E",
+"1a6LDDvQIJg",
+"f4WRN-I3R5E",
+"fvDv6ZaAhGo",
+"f9lD7U5gXdk",
+"dRgNv_BtEns",
+"-sWM-nimeMQ",
+"8bJBFu3B7PU",
+"X8PL_8YJYg4",
+"oW8W0tFlxMQ",
+"J7TqZR9XxQI",
+"NmX4l7JAhMU",
+"LOdYMI-d_bY",
+"aL8r83GfHAE"
+]
+],
+[
+"حدد هدفك",
+[
+"8pYQo2tmNXw",
+"AJSGzswO5Ps",
+"374W9G-XL1U",
+"jeS7XuO6C1U",
+"y-p7vOyV0kA",
+"lTbpUQYLuNk"
+]
+],
+[
+"الانضباط والإنجاز",
+[
+"fuyCA1-EsvA",
+"qRca_TuOxUE",
+"hen7hQw-cfg",
+"X4lKTTgZF_c",
+"nIykoGRg0tI",
+"o4E8FcT3yec"
+]
+],
+[
+"مهارتك وسوقك",
+[
+"7VmxSDHDVfA",
+"q195c8bC_vk",
+"PrIKS2rmU7U"
+]
+],
+[
+"لسه بدري تبدأ",
+[
+"_gsnbK0kKoQ",
+"1BRsKmvvPgY",
+"cO2S6XzxzDk",
+"vmXvARraw80",
+"l4_Ck7oEO7g",
+"-50mGtO9tsY",
+"hzU8DO-Qajw",
+"NRWZgKndbM4",
+"HP2nX9KFHws",
+"ZR-6_uS1S2E",
+"8QNsU7cbwTM",
+"mNeVmHc2fyY",
+"KB9qUN4_oeA",
+"DgDGmvDDk48"
+]
+]
+]
+},
+{
+"slug": "mind",
+"name": "اكتشف طريقة تفكيرك واتخذ قرارات أفضل",
+"c": "#7c3aed",
+"d": "تفكيرك وطاقتك وانتباهك، واللي بيوقفك.",
+"why": "بنبدأ من جوه: أفكارك وطاقتك، وبعدين إرادتك، وبعد كده تعاملك مع الناس.",
+"groups": [
+[
+"افهم أفكارك",
+[
+"Q72jetIHEZM",
+"U7-0qai1wn4",
+"vSZVyyP7-b0",
+"aQ-IJdMSu2Y",
+"Im5FtyYyzj0",
+"YPS2ivVBygw"
+]
+],
+[
+"طاقتك وحدودك",
+[
+"uPU57R-XbZc",
+"ekblwh558ac",
+"GCPbjnF7Fq4"
+]
+],
+[
+"إرادتك",
+[
+"XAjVd8F9wyg",
+"CECJ8rcBx18"
+]
+],
+[
+"تعامل مع الناس",
+[
+"DR9aKEy5ffI",
+"812KbAki85M",
+"TKYNqrOjhyA",
+"_G91qdOZiJo",
+"U24vYLUr1bw"
+]
+],
+[
+"برنامج 30 يوم",
+[
+"33lO8g-UTAw",
+"ACtbNb6WeT0",
+"p_U759XrDl4",
+"u9Ony3g1qyA",
+"Tivv6Fr2TeE",
+"p8kqlRjzVcA"
+]
+]
+]
+},
+{
+"slug": "time",
+"name": "نظّم وقتك",
+"c": "#0ea5e9",
+"d": "من ضياع اليوم لحد أول ساعة بتحدد كل حاجة.",
+"why": "الأول تشوف وقتك بيروح فين، بعدين ترجّع انتباهك، وبعدها الروتين والعادات.",
+"groups": [
+[
+"وقتك بيروح فين",
+[
+"APnoLHppZTw",
+"wbEtU3A-dfk",
+"B22QHRT3hHk",
+"EqT3srRMii0",
+"9euCGgvgNbQ",
+"sMoi1oefAPU"
+]
+],
+[
+"رجّع تركيزك",
+[
+"q51b_miXw60",
+"ziUuYE3WPM8"
+]
+],
+[
+"أول ساعة",
+[
+"CaXFQ0TLMEU",
+"X1eqA83QcyA"
+]
+],
+[
+"عاداتك",
+[
+"z6t9yzEi1Hg",
+"4g-4Efm685c"
+]
+],
+[
+"نظّم وقتك",
+[
+"3FoAQl2ee7w",
+"PI_OUYXBTqI"
+]
+]
+]
+},
+{
+"slug": "money",
+"name": "كيف تصنع ثروتك",
+"c": "#16a34a",
+"d": "فلوسك، دخلك، وأصولك، وإزاي تفكر فيهم صح.",
+"why": "مش هتقدر تحوّل دخلك لأصول قبل ما تعرف فلوسك بتروح فين، ولا تستثمر قبل ما تفهم الفرق بين الدخل والثروة.",
+"groups": [
+[
+"افهم فلوسك",
+[
+"JfP2VqOX7bg",
+"6wMxExLb2tY",
+"AGA0QOkpi6A",
+"FMZdXNIJJi8",
+"stIXOhT6DT4",
+"LiFqLKc1Hoc"
+]
+],
+[
+"حوّل دخلك لأصول",
+[
+"tUc1PeA1jGI",
+"leGDDPzxnyE",
+"fy757eew6FA",
+"xR7fukdHD3I",
+"zvkmul1WIZs",
+"s00K0MtTGls"
+]
+],
+[
+"ادّخر وخطط",
+[
+"5SWFqfNJB2c",
+"rfdKuWXhbR4",
+"xoUXKaLTuO8",
+"bsO8xluWUWc",
+"elP0aGE6Lm0"
+]
+],
+[
+"عاداتك المالية",
+[
+"nkN7FioAQ-U",
+"SkMOfT-vdFg",
+"_UqRl03IO7U"
+]
+],
+[
+"عقلية الثروة",
+[
+"J567KcubQl8",
+"XkJsY6iQbPs",
+"DC3D6OrmMYw",
+"st00qgxgzho",
+"cC2heHNFQ30",
+"1RpIq4eP0rE",
+"LjaTyLZL06k",
+"V00K1hEPvlo",
+"tP4UZrsYHQw",
+"mnjXslEU8Xs",
+"HE2_fh0veHI",
+"O0cDOXTpXwQ",
+"4UJAJEdVEy4",
+"J0T_W2hvmDA",
+"eERKf-stK3M",
+"7XzzEOgBKXI",
+"mFW_oGE9yNg",
+"zMbYiv3IwI0",
+"Uhfyhkaztus",
+"vQNIsl17vcA"
+]
+]
+]
+},
+{
+"slug": "stocks",
+"name": "استثمر بذكاء: البورصة والأسهم",
+"c": "#0d2257",
+"d": "من مفهوم السوق لحد أول صفقة بخطة.",
+"why": "الفهم الأول، بعدين النفس والتجهيز، بعدين قراءة السوق، والتحليل في الآخر لأنه محتاج أساس قبله.",
+"groups": [
+[
+"افهم السوق",
+[
+"1eP4OFgmoiA",
+"bdjDlF4ac3s",
+"x7zu9vuPQno",
+"XrKBZA3HRKE",
+"dLYyvj0_eT4",
+"WNlXSgJVuRU",
+"NCxw2skBKOU"
+]
+],
+[
+"المستثمر ونفسه",
+[
+"NZLpbPzD-ZY",
+"sgsSIRPCPds",
+"WQECHgXlR84"
+]
+],
+[
+"جهّز نفسك للتداول",
+[
+"ZJomXmionEY",
+"Wx_blHCPXx8",
+"YluQdQTCTxs"
+]
+],
+[
+"اقرأ حركة السوق",
+[
+"gYVLPPEVyy8",
+"ddezQdA0s8s",
+"VVc8Wi5_utw",
+"aBnc3J4F1No",
+"jFOuXuw8VQI",
+"uowC8oujseY",
+"XzD3ZFuGGIM",
+"xQMdoGfDVB8",
+"53cCXhmtMtM",
+"UZg257GxjTo",
+"R-XJEhxxy_0"
+]
+],
+[
+"خطتك وهدفك",
+[
+"ZEUqYOelPIg",
+"-5LsdVtXvnI",
+"cBJqzlgDlD4"
+]
+]
+]
+},
+{
+"slug": "re",
+"name": "اكتشف السوق العقاري",
+"c": "#0f766e",
+"d": "شراء وإيجار وبيع، من غير ما تتسرع.",
+"why": "الأول تفهم السوق والإعلانات، بعدين قرار الإيجار أو التمليك، وبعدها البيع والوسيط، والاستثمار في الآخر.",
+"groups": [
+[
+"افهم السوق والإعلانات",
+[
+"jN6MUceCEZU",
+"Y86O8WKvBxI",
+"mBB5ilnxMXw"
+]
+],
+[
+"إيجار ولا تمليك",
+[
+"V9NhdMRyX3M"
+]
+],
+[
+"البيع والوسيط",
+[
+"q_7key6paqw",
+"IDpa7Fcm7Cc"
+]
+],
+[
+"استثمر في العقار",
+[
+"-m08XAs0s_0"
+]
+]
+]
+},
+{
+"slug": "work",
+"name": "إدارة الأعمال وقيادة الفريق",
+"c": "#e11d48",
+"d": "شغلك ومسارك، وفريقك، ومشروعك.",
+"why": "شغلك كموظف الأول، بعدين إدارتك للفريق، وبعدها مشروعك، عشان تجرّب التنفيذ قبل ما تدير ناس.",
+"groups": [
+[
+"شغلك ومسارك",
+[
+"kd2KtWOe1mQ",
+"vlqe7wOWtFs",
+"tMRl6EB2CtY",
+"ce9pJzqcFU8",
+"paH2KWbiDyo"
+]
+],
+[
+"إدارة وقيادة",
+[
+"eAYamvn1-go",
+"rjzD5HcS8T0",
+"kvXAEhnAPtw"
+]
+],
+[
+"مشروعك",
+[
+"q9byN_nQOfw",
+"Avz-Of3n9Ns",
+"B1SEVoa1HdI"
+]
+]
+]
+},
+{
+"slug": "sales",
+"name": "استراتيجيات التسويق وزيادة المبيعات",
+"c": "#d97706",
+"d": "العميل والقيمة والسعر والإقناع.",
+"why": "مبتقدرش تدافع عن سعرك قبل ما تعرف قيمة اللي بتبيعه، ومبتقدرش تقنع قبل ما تفهم عميلك.",
+"groups": [
+[
+"افهم عميلك",
+[
+"Kuphy8dSqKY",
+"rFw7iaX9TwA",
+"waBNg4W_o8o",
+"PVUWLf2f6Xs"
+]
+],
+[
+"القيمة والسعر",
+[
+"eP1NqR83oUk",
+"qqn4NvgCnCI",
+"pfWSR-t3RBw",
+"cWfSQII441A",
+"sGoHZfBKndQ"
+]
+],
+[
+"أقنع واغلب",
+[
+"HZqJdMijdfI",
+"g-tTV9WjztM",
+"kdoBMgBCiLQ"
+]
+]
+]
+}
+]
+PCSS='<style>'+r'''.pwrap{max-width:920px}
+.pintro{background:linear-gradient(135deg,#0d2257,#13306f 55%,#1d4ed8);border-radius:22px;padding:26px 22px;color:#fff;margin:6px 0 20px}
+.pintro .eb{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.5px;color:#ffd88a;background:rgba(255,255,255,.12);padding:5px 12px;border-radius:999px}
+.pintro h1{margin:12px 0 10px;font-size:25px;line-height:1.4;color:#fff}
+.pintro p{margin:0 0 10px;font-size:14px;line-height:1.85;color:#dbe6ff}
+.pintro p:last-child{margin-bottom:0}
+.plist{display:flex;flex-direction:column;gap:12px}
+.prow{position:relative;display:flex;gap:13px;align-items:center;background:#fff;border:1px solid #dfe9f8;border-radius:18px;padding:15px 16px;text-decoration:none;color:inherit;box-shadow:0 6px 18px rgba(13,34,87,.06);overflow:hidden}
+.prow:before{content:"";position:absolute;top:0;bottom:0;right:0;width:6px;background:var(--pc)}
+.pnum{flex:0 0 auto;width:46px;height:46px;border-radius:14px;background:var(--pt);color:var(--pc);font-weight:800;font-size:18px;display:grid;place-items:center;border:1px solid var(--pb)}
+.pmain{flex:1;min-width:0}
+.pmain h3{margin:0;font-size:17.5px;color:#0d2257;line-height:1.4}
+.pmain p{margin:5px 0 0;font-size:13px;color:#4a5b7a;line-height:1.6}
+.pmeta{display:flex;gap:7px;margin-top:8px;flex-wrap:wrap}
+.chip{font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:#eef3fb;color:#3b5a92}
+.chip.c{background:var(--pt);color:var(--pc)}
+.pgo{flex:0 0 auto;width:32px;height:32px;border-radius:50%;background:var(--pt);color:var(--pc);font-weight:800;font-size:17px;display:grid;place-items:center;border:1px solid var(--pb)}
+.pend{margin:18px 0 4px;font-size:13.5px;color:#4a5b7a;text-align:center}
+.crumb{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:#3b5a92;text-decoration:none;margin:4px 0 12px;font-weight:700}
+.phead{border-radius:20px;padding:22px 20px;background:var(--pt);border:1px solid var(--pb);margin-bottom:14px}
+.phead h1{margin:0;font-size:24px;color:#0d2257;line-height:1.4}
+.phead .m{margin-top:10px;display:flex;gap:7px;flex-wrap:wrap}
+.why{display:flex;gap:10px;background:#fff;border:1px solid #dfe9f8;border-radius:16px;padding:13px 15px;margin-bottom:14px}
+.why b{color:var(--pc);font-size:13px;white-space:nowrap}
+.why span{font-size:13px;color:#42526e;line-height:1.7}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.orow{display:flex;flex-direction:column;gap:7px;background:#fff;border:1px solid #e4ecf9;border-radius:14px;padding:8px;text-decoration:none;color:inherit}
+.oth{position:relative;display:block;border-radius:10px;overflow:hidden;background:#dbe6f7}
+.oth img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.op{position:absolute;top:0;bottom:0;left:0;right:0;margin:auto;width:26px;height:26px;border-radius:50%;background:rgba(13,34,87,.72);color:#fff;font-size:10px;display:grid;place-items:center}
+.ott{font-size:12.5px;font-weight:700;color:#12224a;line-height:1.5}
+.stg{display:flex;align-items:center;gap:9px;margin:20px 0 10px}
+.stg .sl{width:5px;height:20px;border-radius:3px;background:var(--pc);flex:0 0 auto}
+.stg h2{margin:0;font-size:15.5px;color:#0d2257;line-height:1.4}
+.nextp{margin:22px 0 8px;display:flex;gap:10px;align-items:center;justify-content:space-between;background:#0d2257;color:#fff;border-radius:16px;padding:14px 16px;text-decoration:none}
+.nextp span{font-size:12.5px;color:#c9d8ff}
+.nextp b{font-size:15px}
+@media(min-width:760px){
+ .pintro{padding:34px 32px}.pintro h1{font-size:32px}.pintro p{font-size:15px;max-width:780px}
+ .plist{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+ .prow{flex-direction:column;align-items:stretch;padding:22px 20px 20px;gap:0}
+ .prow:before{top:0;bottom:auto;left:0;right:0;height:6px;width:auto}
+ .pmain h3{font-size:19px}
+ .pmain p{margin-top:7px;font-size:13.5px;min-height:38px}
+ .pmeta{margin-top:12px}
+ .pgo{position:absolute;top:16px;left:16px;width:30px;height:30px;font-size:16px}
+ .phead{padding:26px}.phead h1{font-size:30px}
+ .ott{font-size:13.5px}
+ .rows{gap:13px}
+ .stg{margin:26px 0 12px}.stg h2{font-size:17px}
+ .op{width:34px;height:34px;font-size:12px}
+}'''+'</style>'
+PTITLE='مسارات لتطوير مهاراتك وصناعة مستقبلك'
+PP1='اكتشف مجموعة من المسارات المعرفية والعملية التي تساعدك على تطوير قدراتك، وتوسيع خبراتك، واكتساب المهارات اللازمة لتحقيق أهدافك وبناء مستقبل أفضل.'
+PP2='اكتشف مسارات متخصصة تجمع بين المعرفة والتطبيق العملي، وتهدف إلى تنمية قدراتك، وتعزيز مهاراتك، وتوسيع آفاقك في مختلف المجالات. استثمر في تطوير ذاتك، واكتسب الخبرات التي تدعم تطورك الشخصي والمهني، وتساعدك على اتخاذ قرارات أكثر وعيًا، واغتنام الفرص، وتحقيق أهدافك بكفاءة وثبات.'
+def _tint(h,p):
+    h=h.lstrip('#'); r,gg,b=[int(h[i:i+2],16) for i in (0,2,4)]
+    f=lambda c:round(c+(255-c)*p)
+    return '#%02x%02x%02x'%(f(r),f(gg),f(b))
+CAT2PATH={'money':'money','success':'self','stocks':'stocks','time':'time','sales':'sales','psych':'mind','mgmt':'work','realestate':'re'}
+_placed={x for p in PATHS for _,ids in p['groups'] for x in ids}
+_extra={}
+for _i in items:
+    if _i['k']=='V' and _i['id'] not in _placed: _extra.setdefault(CAT2PATH.get(_i['c'],'self'),[]).append(_i['id'])
+def _pitems(p):
+    gl=[]
+    for gi,(gn,ids) in enumerate(p['groups']):
+        ids=[x for x in ids if x in byid]
+        if gi==len(p['groups'])-1: ids=ids+_extra.get(p['slug'],[])
+        if ids: gl.append((gn,ids))
+    return gl
+def _pw(name,html_):
+    return html_
+_rows=[]
+for p in PATHS:
+    p['gl']=_pitems(p); p['n']=sum(len(x) for _,x in p['gl'])
+    pt=_tint(p['c'],.90); pb=_tint(p['c'],.72)
+    _rows.append(f'<a class="prow" href="path-{p["slug"]}.html" style="--pc:{p["c"]};--pt:{pt};--pb:{pb}"><span class="pmain"><h3>{p["name"]}</h3><p>{p["d"]}</p><span class="pmeta"><span class="chip c">{p["n"]} فيديو</span></span></span><span class="pgo">←</span></a>')
+_first=PATHS[0]['name']
+sp0=head('ابدأ من هنا | Self Growth',PP1,'start.html',path='start.html').replace('</head>',PCSS+'</head>',1)
+sp0+=f'<main class="wrap pwrap"><section class="pintro"><span class="eb">ابدأ من هنا</span><h1>{PTITLE}</h1><p>{PP1}</p><p>{PP2}</p></section><div class="plist">'+''.join(_rows)+f'</div><p class="pend">مش عارف تبدأ منين؟ ابدأ بمسار «{_first}».</p></main>'+foot()
 w('start.html',sp0)
+for k,p in enumerate(PATHS):
+    pt=_tint(p['c'],.92); pb=_tint(p['c'],.72)
+    rr=''
+    for gn,ids in p['gl']:
+        rr+=f'<div class="stg"><span class="sl"></span><h2>{gn}</h2></div><div class="rows">'
+        for x in ids:
+            i=byid[x]
+            rr+=f'<a class="orow" href="{url(i)}" target="_blank" rel="noopener noreferrer"><span class="oth"><img src="{thumb(i)}" alt="" loading="lazy" width="320" height="180"><span class="op">▶</span></span><span class="ott">{E(i["t"])}</span></a>'
+        rr+='</div>'
+    nx=PATHS[(k+1)%len(PATHS)]
+    pg=head(p['name']+' | Self Growth',p['d'],'start.html',path='path-'+p['slug']+'.html').replace('</head>',PCSS+'</head>',1)
+    pg+=f'<main class="wrap pwrap" style="--pc:{p["c"]};--pt:{pt};--pb:{pb}"><a class="crumb" href="start.html">→ ابدأ من هنا</a><section class="phead"><h1>{p["name"]}</h1><p style="margin:8px 0 0;font-size:14px;color:#42526e;line-height:1.7">{p["d"]}</p><div class="m"><span class="chip c">{p["n"]} فيديو</span></div></section><div class="why"><b>ليه الترتيب ده</b><span>{p["why"]}</span></div>{rr}<a class="nextp" href="path-{nx["slug"]}.html"><span>المسار التالي</span><b>{nx["name"]} ←</b></a></main>'+foot()
+    w('path-'+p['slug']+'.html',pg)
 
 # ---- static pages
 def page(fn,title,body,active=''):
