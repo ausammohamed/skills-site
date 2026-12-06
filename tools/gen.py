@@ -29,10 +29,11 @@ NV=len(json.load(open('videos.json'))['entries']); NS=len(json.load(open('shorts
 byid={i['id']:i for i in items}
 cnt={c:{'V':0,'S':0} for c in ORDER}
 for i in items: cnt[i['c']][i['k']]+=1
-# latest from RSS feed
-x=open('feed.xml',encoding='utf8').read()
-feed=[re.search(r'videoId>([^<]+)',m).group(1) for m in re.findall(r'<entry>.*?</entry>',x,re.S)]
-latest=[byid[i] for i in feed if i in byid][:4]
+# latest per type, newest first
+latestV=[i for i in items if i['k']=='V'][:4]
+latestS=[i for i in items if i['k']=='S'][:4]
+allS=[i for i in items if i['k']=='S']
+NEWCSS='<style>.newsub{font-size:19px;font-weight:800;color:#0d2257;margin:22px 0 12px}.newsubrow{display:flex;align-items:center;justify-content:space-between;margin-top:22px}.newsubrow .newsub{margin:0}</style>'
 def url(i): return f"https://www.youtube.com/watch?v={i['id']}" if i['k']=='V' else f"https://www.youtube.com/shorts/{i['id']}"
 def thumb(i): return f"https://i.ytimg.com/vi/{i['id']}/mqdefault.jpg" if i['k']=='V' else f"https://i.ytimg.com/vi/{i['id']}/hqdefault.jpg"
 def dur(d):
@@ -52,7 +53,7 @@ def shbtn(u,t,img=None,label='مشاركة',cls='',aria=None,site=None):
       +f' aria-label="{E(aria)}">{SHARE_ICON}'
       +(f'<span>{E(label)}</span>' if label else '')+'</button>')
 SITE_SHARE=shbtn(SITE,'مهارات النجاح | Self Growth',SITE+'assets/logo.png',None,'icon','مشاركة الموقع')
-NAV=[('index.html','الرئيسية'),('categories.html','الأقسام'),('skills.html','المهارات'),('self-growth.html','التطوير الذاتي'),('life-success.html','النجاح في الحياة'),('about.html','من نحن')]
+NAV=[('index.html','الرئيسية'),('categories.html','الأقسام'),('shorts.html','الشورتس'),('skills.html','المهارات'),('self-growth.html','التطوير الذاتي'),('life-success.html','النجاح في الحياة'),('about.html','من نحن')]
 def head(title,desc,active,path='',base=False,img=None,imgw=1200,imgh=630,ogtype='website'):
     BASE='<base href="../">' if base else ''
     CANON=SITE+path if path else SITE
@@ -138,8 +139,11 @@ h+=f'''<main>
 <div class="himg"><img src="assets/hero.jpg" alt="Self Growth: نجاح وتوازن في الحياة" width="635" height="475"></div>
 </div></section>
 <div class="wrap"><ul class="feat">{''.join(f'<li><span class="fi">{a}</span><span>{b}</span></li>' for a,b in feat)}</ul></div>
-<section class="wrap newbox"><div class="newhead"><h2>جديد</h2><a class="all" href="{CH}/videos" target="_blank" rel="noopener noreferrer">← شاهد كل الجديد</a></div>
-<div class="newgrid">{''.join(vcard(i,True) for i in latest)}</div></section>
+<section class="wrap newbox">{NEWCSS}<div class="newhead"><h2>جديد</h2><a class="all" href="{CH}/videos" target="_blank" rel="noopener noreferrer">← شاهد كل الجديد</a></div>
+<h3 class="newsub">أحدث الفيديوهات</h3>
+<div class="newgrid">{''.join(vcard(i,True) for i in latestV)}</div>
+<div class="newsubrow"><h3 class="newsub">أحدث الشورتس</h3><a class="all" href="shorts.html">كل الشورتس ←</a></div>
+<div class="newgrid">{''.join(vcard(i,True) for i in latestS)}</div></section>
 <section class="wrap" id="cats"><h2 class="sec"><span>اكتشف مجالات التطوير</span></h2>
 <div class="pills"><span>{TV} فيديو</span><span>{TS} شورت</span><span>{TV+TS} إجمالي</span></div>
 <div class="cgrid">{''.join(catcard(c) for c in ORDER)}</div>
@@ -225,5 +229,13 @@ page('privacy.html','سياسة الخصوصية','''<p>نحترم خصوصيت�
 <h2>روابط خارجية</h2><p>يحتوي الموقع على روابط إلى يوتيوب وفيسبوك. نحن غير مسؤولين عن سياسات الخصوصية في المواقع الخارجية.</p>
 <h2>محتوى الاستثمار</h2><p>المحتوى المتعلق بالأسهم والاستثمار تعليمي فقط، وليس نصيحة مالية.</p>''')
 w('404.html',head('الصفحة غير موجودة | Self Growth','404','',path='404.html')+'<main class="wrap prose" style="text-align:center"><h1>الصفحة غير موجودة</h1><p><a class="btn" href="index.html">العودة للرئيسية</a></p></main>'+foot())
-json.dump(dict(cnt=cnt,latest=[i['id'] for i in latest],items=len(items),unt=UNT),open('/tmp/summary.json','w'))
-print(cnt,len(items),UNT,[i['t'][:30] for i in latest])
+# ---- shorts page
+sp=head(f'الشورتس | Self Growth',f'{len(allS)} شورت قصير في التطوير الذاتي والنجاح والمهارات وإدارة الوقت.','shorts.html',path='shorts.html')
+sp+=f'''<main class="wrap"><div class="phead"><h1>الشورتس</h1><p>{len(allS)} شورت قصير، فكرة واحدة في أقل من دقيقة.</p></div>
+<div class="vgrid shorts" id="allsh">{''.join(vcard(i,False,n>=24) for n,i in enumerate(allS))}</div>'''
+if len(allS)>24: sp+='<div class="more"><button class="btn ghost" data-more="allsh">عرض المزيد</button></div>'
+sp+=f'<p class="note">القناة تضم {TS} شورت، منها {UNT} شورت بدون عنوان على يوتيوب (يظهر بتاريخ النشر) ولم تُعرض هنا.</p>'
+sp+='</main>'+foot()
+w('shorts.html',sp)
+json.dump(dict(cnt=cnt,latest=[i['id'] for i in latestV+latestS],items=len(items),unt=UNT,shorts=len(allS)),open('/tmp/summary.json','w'))
+print(cnt,len(items),UNT,len(allS),[i['t'][:30] for i in latestV+latestS])
