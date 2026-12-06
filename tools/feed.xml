@@ -52,7 +52,7 @@
    <media:description></media:description>
    <media:community>
     <media:starRating count="0" average="0.00" min="1" max="5"/>
-    <media:statistics views="0"/>
+    <media:statistics views="2"/>
    </media:community>
   </media:group>
  </entry>
@@ -98,7 +98,7 @@
    <media:description></media:description>
    <media:community>
     <media:starRating count="0" average="0.00" min="1" max="5"/>
-    <media:statistics views="3"/>
+    <media:statistics views="5"/>
    </media:community>
   </media:group>
  </entry>
@@ -172,7 +172,7 @@
 #عقارات #سوق_العقارات #مصر #بيع_شقة #ريسيل #تسويق_عقاري</media:description>
    <media:community>
     <media:starRating count="0" average="0.00" min="1" max="5"/>
-    <media:statistics views="10"/>
+    <media:statistics views="9"/>
    </media:community>
   </media:group>
  </entry>
