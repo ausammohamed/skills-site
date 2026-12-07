@@ -132,7 +132,14 @@ def vcard0(i,badge=False):
 def catcard(c):
     n,s=CATINFO[c]; v,sh=cnt[c]['V'],cnt[c]['S']
     return (f'<a class="ccard" href="cat-{c}.html" style="--c:{COL[c]}"><span class="cimg"><img src="assets/cat-{c}.jpg" alt="" loading="lazy" width="433" height="272"><span class="cnt">{v+sh} مقطع</span><span class="cband" style="font-size:{FIT.get(n,5.0):.2f}cqw">{n}</span><img class="clogo" src="assets/logo.png" alt="" width="34" height="34"></span>'
-      f'<span class="cbody"><span class="cinfo"><strong>{n}</strong><small>{v} فيديو · {sh} شورت</small></span><span class="go">←</span></span></a>')
+      f'<span class="cbody"><span class="cinfo"><strong>{n}</strong><small>{vcount(v)} · {sh} شورت</small></span><span class="go">←</span></span></a>')
+def vcount(n):
+    """صيغة العدد العربي: فيديو واحد / فيديوهين / N فيديوهات (3-10) / N فيديو (11+)."""
+    if n==0: return 'مفيش فيديوهات'
+    if n==1: return 'فيديو واحد'
+    if n==2: return 'فيديوهين'
+    if 3<=n<=10: return f'{n} فيديوهات'
+    return f'{n} فيديو'
 def w(name,s): open(name,'w',encoding='utf8').write(fixw(s))
 TV,TS=NV,NS
 feat=[('<svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="26" r="16" stroke="#e11d48"/><circle cx="22" cy="26" r="9" stroke="#f97316"/><circle cx="22" cy="26" r="3" fill="#e11d48" stroke="none"/><path d="M22 26 40 8M34 8h6v6" stroke="#0d2257"/></svg>','تحقيق التوازن<br>بين العمل والحياة'),('<svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M17 33c0-3-5-6-5-12a12 12 0 0 1 24 0c0 6-5 9-5 12z" fill="#fde047" stroke="#f59e0b"/><path d="M18 39h12M20 44h8" stroke="#0d2257"/><path d="M24 3v3M7 9l2 2M41 9l-2 2" stroke="#f59e0b"/></svg>','أفكار ملهمة<br>للحياة الأفضل'),('<svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="28" width="8" height="14" rx="1.500" fill="#4ade80"/><rect x="20" y="20" width="8" height="22" rx="1.500" fill="#22c55e"/><rect x="34" y="10" width="8" height="32" rx="1.500" fill="#16a34a"/><path d="M6 20 20 10l8 5 14-10" stroke="#0d2257" stroke-width="3"/></svg>','تطوير المهارات<br>وبناء القدرات'),('<svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6h20v12a10 10 0 0 1-20 0z" fill="#fbbf24" stroke="#d97706"/><path d="M14 10H7v4a7 7 0 0 0 7 7M34 10h7v4a7 7 0 0 1-7 7" stroke="#d97706"/><path d="M24 28v7M16 42h16M18 35h12v7H18z" fill="#fbbf24" stroke="#d97706"/></svg>','خطوات بسيطة<br>لتحقيق النجاح'),('<svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l8-6 10 4 6-2 8 4 8 2v10l-8 2" stroke="#1d4ed8"/><path d="M4 18v12l8 2 8 8 4-2 4 4 5-3-2-4" stroke="#0d2257" fill="#bfdbfe"/><path d="M22 16l6 8a4 4 0 0 1-6 5l-6-6" stroke="#1d4ed8"/></svg>','نصائح عملية<br>لتطبيقها في حياتك')]
@@ -153,10 +160,10 @@ h+=f'''<main>
 <div class="newsubrow"><h3 class="newsub">أحدث الشورتس</h3><a class="all" href="shorts.html">كل الشورتس ←</a></div>
 <div class="newgrid">{''.join(vcard(i,True) for i in latestS)}</div></section>
 <section class="wrap" id="cats"><h2 class="sec"><span>اكتشف مجالات التطوير</span></h2>
-<div class="pills"><span>{TV} فيديو</span><span>{TS} شورت</span><span>{TV+TS} إجمالي</span></div>
+<div class="pills"><span>{vcount(TV)}</span><span>{TS} شورت</span><span>{TV+TS} إجمالي</span></div>
 <div class="cgrid">{''.join(catcard(c) for c in ORDER)}</div>
 <p class="note">أرقام كل مجال تعرض المقاطع المصنفة بعناوينها، وتوجد {UNT} شورت بدون عنوان لم يتم تصنيفها بعد.</p></section>
-<section class="why"><div class="wrap whyw"><div class="whytxt"><h2>لماذا Self Growth؟</h2><ul class="checks"><li>{TV+TS} مقطع: {TV} فيديو و{TS} شورت</li><li>أسلوب مبسط وسهل الفهم</li><li>مناسب لكل من يبحث عن التطوير والنجاح</li></ul><a class="btn" href="{CH}" target="_blank" rel="noopener noreferrer">انضم إلينا الآن</a></div></div><div class="whyimg" role="img" aria-label="أنت قادر على تحقيق المزيد"></div></section>
+<section class="why"><div class="wrap whyw"><div class="whytxt"><h2>لماذا Self Growth؟</h2><ul class="checks"><li>{TV+TS} مقطع: {vcount(TV)} و{TS} شورت</li><li>أسلوب مبسط وسهل الفهم</li><li>مناسب لكل من يبحث عن التطوير والنجاح</li></ul><a class="btn" href="{CH}" target="_blank" rel="noopener noreferrer">انضم إلينا الآن</a></div></div><div class="whyimg" role="img" aria-label="أنت قادر على تحقيق المزيد"></div></section>
 </main>'''+foot()
 w('index.html',h)
 # ---- cat pages
@@ -169,7 +176,7 @@ for c in ORDER:
     n,_=CATINFO[c]; vs,ss,grid=tabs(c)
     p=head(f'{n} | Self Growth',f'مقاطع {n} من قناة Self Growth على يوتيوب.','',path=f'cat-{c}.html')
     p+=f'''<main class="wrap catpage" style="--c:{COL[c]}"><nav class="crumb"><a href="index.html">الرئيسية</a> / <span>{n}</span></nav>
-<div class="chead"><img src="assets/cat-{c}.jpg" alt="" width="433" height="272"><div><h1>{n}</h1><p>{len(vs)} فيديو · {len(ss)} شورت</p></div></div>
+<div class="chead"><img src="assets/cat-{c}.jpg" alt="" width="433" height="272"><div><h1>{n}</h1><p>{vcount(len(vs))} · {len(ss)} شورت</p></div></div>
 <div class="tabs" role="tablist"><button class="tab on" data-tab="v{c}" role="tab">الفيديوهات ({len(vs)})</button><button class="tab" data-tab="s{c}" role="tab">الشورتس ({len(ss)})</button></div>
 <div class="panel" id="pv{c}">{grid(vs,'v'+c,'')}</div><div class="panel" id="ps{c}" hidden>{grid(ss,'s'+c,'shorts')}</div>
 </main>'''+foot()
@@ -212,7 +219,7 @@ hub('life-success.html','النجاح في الحياة','المال والاس�
 def pcard(c):
     n,s=CATINFO[c]; v=cnt[c]['V']
     return (f'<a class="pcard" href="cat-{c}.html" style="--c:{COL[c]}"><img src="assets/cat-{c}.jpg" alt="{n}" loading="lazy" width="433" height="272">'
-      f'<span class="pb"><span class="pn">{v} فيديو</span><span class="go">←</span></span></a>')
+      f'<span class="pb"><span class="pn">{vcount(v)}</span><span class="go">←</span></span></a>')
 _p=head('الأقسام | Self Growth','اختر القسم اللي يناسبك وابدأ التعلم','categories.html')
 _p+=f'''<main class="wrap"><div class="phead"><h1>الأقسام</h1><p>اختر القسم اللي يناسبك وابدأ التعلم</p></div>
 <div class="pgrid">{''.join(pcard(c) for c in sorted(ORDER,key=lambda c:-cnt[c]['V']))}</div></main>'''+foot()
@@ -735,7 +742,7 @@ CATIMG={'self':'success','mind':'psych','time':'time','money':'money','stocks':'
 for p in PATHS:
     p['gl']=_pitems(p); p['n']=sum(len(x) for _,x in p['gl'])
     pt=_tint(p['c'],.90); pb=_tint(p['c'],.72)
-    _rows.append(f'<a class="prow" href="path-{p["slug"]}.html" style="--pc:{p["c"]};--pt:{pt};--pb:{pb}"><span class="pimg"><img src="assets/cat-{CATIMG.get(p["slug"],"success")}.jpg" alt="" width="56" height="56" loading="lazy"></span><span class="pmain"><h3>{p["name"]}</h3><p>{p["d"]}</p><span class="pmeta"><span class="chip c">{p["n"]} فيديو</span></span></span><span class="pgo">←</span></a>')
+    _rows.append(f'<a class="prow" href="path-{p["slug"]}.html" style="--pc:{p["c"]};--pt:{pt};--pb:{pb}"><span class="pimg"><img src="assets/cat-{CATIMG.get(p["slug"],"success")}.jpg" alt="" width="56" height="56" loading="lazy"></span><span class="pmain"><h3>{p["name"]}</h3><p>{p["d"]}</p><span class="pmeta"><span class="chip c">{vcount(p["n"])}</span></span></span><span class="pgo">←</span></a>')
 _first=PATHS[0]['name']
 sp0=head('ابدأ من هنا | Self Growth',PP1,'start.html',path='start.html').replace('</head>',PCSS+'</head>',1)
 sp0+=f'<main class="wrap pwrap"><section class="pintro"><span class="eb">ابدأ من هنا</span><h1>{PTITLE}</h1><p>{PP1}</p><p>{PP2}</p></section><div class="plist">'+''.join(_rows)+f'</div><p class="pend">مش عارف تبدأ منين؟ ابدأ بمسار «{_first}».</p></main>'+foot()
@@ -751,14 +758,14 @@ for k,p in enumerate(PATHS):
         rr+='</div>'
     nx=PATHS[(k+1)%len(PATHS)]
     pg=head(p['name']+' | Self Growth',p['d'],'start.html',path='path-'+p['slug']+'.html').replace('</head>',PCSS+'</head>',1)
-    pg+=f'<main class="wrap pwrap" style="--pc:{p["c"]};--pt:{pt};--pb:{pb}"><a class="crumb" href="start.html">→ ابدأ من هنا</a><section class="phead"><h1>{p["name"]}</h1><p style="margin:8px 0 0;font-size:14px;color:#42526e;line-height:1.7">{p["d"]}</p><div class="m"><span class="chip c">{p["n"]} فيديو</span></div></section><div class="why"><b>ليه الترتيب ده</b><span>{p["why"]}</span></div>{rr}<a class="nextp" href="path-{nx["slug"]}.html"><span>المسار التالي</span><b>{nx["name"]} ←</b></a></main>'+foot()
+    pg+=f'<main class="wrap pwrap" style="--pc:{p["c"]};--pt:{pt};--pb:{pb}"><a class="crumb" href="start.html">→ ابدأ من هنا</a><section class="phead"><h1>{p["name"]}</h1><p style="margin:8px 0 0;font-size:14px;color:#42526e;line-height:1.7">{p["d"]}</p><div class="m"><span class="chip c">{vcount(p["n"])}</span></div></section><div class="why"><b>ليه الترتيب ده</b><span>{p["why"]}</span></div>{rr}<a class="nextp" href="path-{nx["slug"]}.html"><span>المسار التالي</span><b>{nx["name"]} ←</b></a></main>'+foot()
     w('path-'+p['slug']+'.html',pg)
 
 # ---- static pages
 def page(fn,title,body,active=''):
     w(fn,head(f'{title} | Self Growth',title,active,path=fn)+f'<main class="wrap prose"><h1>{title}</h1>{body}</main>'+foot())
 page('about.html','من نحن',f'''<p>Self Growth قناة على يوتيوب بعنوان «مهارات النجاح»، تقدم محتوى مبسطاً في تطوير الذات، والنجاح، وإدارة الوقت والتركيز، والمبيعات والتواصل، والمال والاستثمار، والعقارات.</p>
-<p>هدفنا أن نقدم أفكاراً عملية بلغة سهلة تساعدك على تحقيق التوازن بين العمل والحياة. تضم القناة حالياً {TV} فيديو و{TS} شورت.</p>
+<p>هدفنا أن نقدم أفكاراً عملية بلغة سهلة تساعدك على تحقيق التوازن بين العمل والحياة. تضم القناة حالياً {vcount(TV)} و{TS} شورت.</p>
 <p>هذا الموقع واجهة تنظم محتوى القناة حسب المجال. كل مقطع يفتح على يوتيوب في صفحة جديدة.</p>
 <p><a class="btn" href="{CH}" target="_blank" rel="noopener noreferrer">زور القناة على يوتيوب</a></p>''','about.html')
 faq=[('ما هي Self Growth؟','قناة يوتيوب تقدم محتوى في تطوير الذات والنجاح وتحقيق التوازن بين العمل والحياة.'),
@@ -776,8 +783,8 @@ page('privacy.html','سياسة الخصوصية','''<p>نحترم خصوصيت�
 w('404.html',head('الصفحة غير موجودة | Self Growth','404','',path='404.html')+'<main class="wrap prose" style="text-align:center"><h1>الصفحة غير موجودة</h1><p><a class="btn" href="index.html">العودة للرئيسية</a></p></main>'+foot())
 # ---- videos page
 allV=[i for i in items if i['k']=='V']
-vp=head('الفيديوهات | Self Growth',f'{len(allV)} فيديو في التطوير الذاتي والنجاح والمهارات، الأحدث أولاً.','videos.html',path='videos.html')
-vp+=f'''<main class="wrap"><div class="phead"><h1>الفيديوهات</h1><p>{len(allV)} فيديو، الأحدث أولاً.</p></div>
+vp=head('الفيديوهات | Self Growth',f'{vcount(len(allV))} في التطوير الذاتي والنجاح والمهارات، الأحدث أولاً.','videos.html',path='videos.html')
+vp+=f'''<main class="wrap"><div class="phead"><h1>الفيديوهات</h1><p>{vcount(len(allV))}، الأحدث أولاً.</p></div>
 <div class="vgrid" id="allvd">{''.join(vcard(i,False,n>=24) for n,i in enumerate(allV))}</div>'''
 if len(allV)>24: vp+='<div class="more"><button class="btn ghost" data-more="allvd">عرض المزيد</button></div>'
 vp+='</main>'+foot()
@@ -814,7 +821,7 @@ def acard(a):
     return (f'<div class="mcard act"><a class="mlink" href="map-{a["slug"]}.html">'
       f'<span class="mimg"><img src="{img}" alt="" loading="lazy" width="480" height="360"></span>'
       f'<span class="mbody"><span class="mt at">{E(a["name"])}</span><span class="msub">{E(a.get("short",""))}</span>'
-      f'<span class="mg">دليل عملي بالخطوات</span><span class="mcount">{mapgen.count(a)} فيديو</span></span></a>'
+      f'<span class="mg">دليل عملي بالخطوات</span><span class="mcount">{vcount(mapgen.count(a))}</span></span></a>'
       f'<div class="vfoot">{map_share("map-"+a["slug"]+".html",a["name"],SITE+img)}</div></div>')
 def mcard(vid):
     i=mv(vid)
@@ -842,7 +849,12 @@ MAPINTRO=['كل مشروع ناجح بيبدأ بفهم صحيح لطبيعة ا
 mp=head('خريطة مشروعك | أسرار النجاح','دليلك العملي لاكتشاف أسرار النجاح في مختلف الأنشطة التجارية.','map.html',path='map.html')
 mp+='<main><section class="maphero"><div class="wrap"><h1>خريطة مشروعك</h1><div class="ms">أسرار النجاح</div>'
 mp+=''.join(f'<p>{p}</p>' for p in MAPINTRO)
-mp+='</div></section><section class="wrap mapbody"><div class="mapsec"><span class="bar"></span><h2>اختر نشاطك</h2></div><div class="agrid">'
+_dditems=''.join(f'<li><a href="map-{a["slug"]}.html">{E(a["name"])}</a></li>' for a in MAP['activities'])
+_dd=('<details class="actdd"><summary aria-haspopup="true">الأنشطة'
+     '<svg class="chev" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">'
+     '<path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+     f'</summary><ul class="actddlist">{_dditems}</ul></details>')
+mp+='</div></section><section class="wrap mapbody"><div class="mapsec"><span class="bar"></span><h2>اختر نشاطك</h2>'+_dd+'</div><div class="agrid">'
 mp+=''.join(acard(a) for a in MAP['activities'])
 mp+='</div><p class="note">القسم بيزيد كل ما ينزل فيديو جديد على القناة يخص نشاط جديد.</p></section></main>'+foot()
 w('map.html',mp)
@@ -855,7 +867,7 @@ for a in MAP['activities']:
         if g.get('title'): inner+=f'<div class="mapsec"><span class="bar"></span><h2>{E(g["title"])}</h2></div>'
         inner+='<div class="mgrid">'+''.join(mcard(v) for v in ids)+'</div>'
     ap+=f'<main class="wrap mapbody"><nav class="crumb"><a href="index.html">الرئيسية</a> / <a href="map.html">خريطة مشروعك</a> / <span>{E(a["name"])}</span></nav>'
-    ap+=f'<div class="acthead"><h1>{E(a["name"])}</h1><p>{E(a["desc"])}</p><span class="mcount">{mapgen.count(a)} فيديو</span></div>'+inner+'</main>'+foot()
+    ap+=f'<div class="acthead"><h1>{E(a["name"])}</h1><p>{E(a["desc"])}</p><span class="mcount">{vcount(mapgen.count(a))}</span></div>'+inner+'</main>'+foot()
     w(f"map-{a['slug']}.html",ap)
 # ---- صفحات الحلقات
 def _step(x):

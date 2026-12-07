@@ -159,3 +159,19 @@ document.addEventListener('click',function(e){
  box.innerHTML='';
  box.appendChild(fr);
 });
+
+/* قايمة الأنشطة في map.html: تقفل بالضغط برة أو بـ Escape */
+document.addEventListener('click',function(e){
+ var t=e.target;
+ document.querySelectorAll('details.actdd[open]').forEach(function(d){
+  if(!d.contains(t)) d.removeAttribute('open');
+ });
+});
+document.addEventListener('keydown',function(e){
+ if(e.key!=='Escape'&&e.keyCode!==27) return;
+ var o=document.querySelector('details.actdd[open]');
+ if(!o) return;
+ o.removeAttribute('open');
+ var s=o.querySelector('summary');
+ if(s) s.focus();
+});

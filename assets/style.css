@@ -376,3 +376,19 @@ body.shopen{overflow:hidden}
 .epcta.v .epctatxt{font-size:15px}
 .epcta.v .btn.yt{font-size:17px;padding:13px 32px}
 @media(max-width:620px){.epcta.v .btn.yt{width:100%;text-align:center}}
+
+/* قايمة الأنشطة المنسدلة (map.html) */
+.mapsec{flex-wrap:wrap}
+.actdd{position:relative;margin-inline-start:2px}
+.actdd summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:10px;background:#fff;border:1.5px solid #f5b014;color:#0d2257;font-size:13px;font-weight:800;line-height:1;user-select:none;-webkit-tap-highlight-color:transparent}
+.actdd summary::-webkit-details-marker{display:none}
+.actdd summary::marker{content:''}
+.actdd summary:hover,.actdd summary:focus-visible{background:#fff7e2;outline:none;box-shadow:0 0 0 3px #f5b01433}
+.actdd .chev{color:#c88a00;transition:transform .18s}
+.actdd[open] .chev{transform:rotate(180deg)}
+.actdd[open] summary{background:#f5b014;border-color:#f5b014;color:#0d2257}
+.actdd[open] .chev{color:#0d2257}
+.actddlist{position:absolute;z-index:40;top:calc(100% + 8px);inset-inline-start:0;min-width:230px;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid #e3ebfa;border-radius:12px;box-shadow:0 16px 34px #0d22571f}
+.actddlist a{display:block;padding:11px 13px;border-radius:8px;color:#0d2257;font-size:14px;font-weight:700;text-decoration:none}
+.actddlist a:hover,.actddlist a:focus-visible{background:#f2f6ff;outline:none}
+@media(max-width:760px){.actdd{margin-inline-start:0;flex:1 0 100%}.actdd summary{width:100%;justify-content:space-between;padding:10px 14px}.actddlist{width:100%;min-width:0}}
