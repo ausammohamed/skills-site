@@ -29,7 +29,7 @@
    <media:description></media:description>
    <media:community>
     <media:starRating count="0" average="0.00" min="1" max="5"/>
-    <media:statistics views="1"/>
+    <media:statistics views="3"/>
    </media:community>
   </media:group>
  </entry>
@@ -52,7 +52,7 @@
    <media:description></media:description>
    <media:community>
     <media:starRating count="0" average="0.00" min="1" max="5"/>
-    <media:statistics views="0"/>
+    <media:statistics views="11"/>
    </media:community>
   </media:group>
  </entry>
@@ -75,7 +75,7 @@
    <media:description></media:description>
    <media:community>
     <media:starRating count="1" average="5.00" min="1" max="5"/>
-    <media:statistics views="11"/>
+    <media:statistics views="21"/>
    </media:community>
   </media:group>
  </entry>
@@ -98,7 +98,7 @@
    <media:description></media:description>
    <media:community>
     <media:starRating count="0" average="0.00" min="1" max="5"/>
-    <media:statistics views="4"/>
+    <media:statistics views="11"/>
    </media:community>
   </media:group>
  </entry>
@@ -121,7 +121,7 @@
    <media:description></media:description>
    <media:community>
     <media:starRating count="0" average="0.00" min="1" max="5"/>
-    <media:statistics views="2"/>
+    <media:statistics views="3"/>
    </media:community>
   </media:group>
  </entry>
@@ -145,6 +145,29 @@
    <media:community>
     <media:starRating count="0" average="0.00" min="1" max="5"/>
     <media:statistics views="2"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:EPVub6gQ8nQ</id>
+  <yt:videoId>EPVub6gQ8nQ</yt:videoId>
+  <yt:channelId>UCBpXO_QXhs6gbZEiXtR7Z6g</yt:channelId>
+  <title>تلات حاجات بس / يوم بتلات حاجات مخلصة</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/EPVub6gQ8nQ"/>
+  <author>
+   <name>مهارات النجاح</name>
+   <uri>https://www.youtube.com/channel/UCBpXO_QXhs6gbZEiXtR7Z6g</uri>
+  </author>
+  <published>2026-12-05T18:00:08+00:00</published>
+  <updated>2026-12-06T22:00:02+00:00</updated>
+  <media:group>
+   <media:title>تلات حاجات بس / يوم بتلات حاجات مخلصة</media:title>
+   <media:content url="https://www.youtube.com/v/EPVub6gQ8nQ?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i2.ytimg.com/vi/EPVub6gQ8nQ/hqdefault.jpg" width="480" height="360"/>
+   <media:description></media:description>
+   <media:community>
+    <media:starRating count="0" average="0.00" min="1" max="5"/>
+    <media:statistics views="8"/>
    </media:community>
   </media:group>
  </entry>
@@ -218,7 +241,7 @@
 #عقارات #سوق_العقارات #مصر #بيع_شقة #ريسيل #تسويق_عقاري</media:description>
    <media:community>
     <media:starRating count="0" average="0.00" min="1" max="5"/>
-    <media:statistics views="10"/>
+    <media:statistics views="18"/>
    </media:community>
   </media:group>
  </entry>
@@ -241,7 +264,7 @@
    <media:description></media:description>
    <media:community>
     <media:starRating count="0" average="0.00" min="1" max="5"/>
-    <media:statistics views="4"/>
+    <media:statistics views="7"/>
    </media:community>
   </media:group>
  </entry>
@@ -264,7 +287,7 @@
    <media:description></media:description>
    <media:community>
     <media:starRating count="0" average="0.00" min="1" max="5"/>
-    <media:statistics views="4"/>
+    <media:statistics views="5"/>
    </media:community>
   </media:group>
  </entry>
@@ -357,29 +380,6 @@
    <media:community>
     <media:starRating count="0" average="0.00" min="1" max="5"/>
     <media:statistics views="10"/>
-   </media:community>
-  </media:group>
- </entry>
- <entry>
-  <id>yt:video:SixERFqRQFA</id>
-  <yt:videoId>SixERFqRQFA</yt:videoId>
-  <yt:channelId>UCBpXO_QXhs6gbZEiXtR7Z6g</yt:channelId>
-  <title>السهم بـ5 جنيهات ولا بـ100 جنيه؟ إزاي تعرف السهم يستاهل الشراء؟</title>
-  <link rel="alternate" href="https://www.youtube.com/shorts/SixERFqRQFA"/>
-  <author>
-   <name>مهارات النجاح</name>
-   <uri>https://www.youtube.com/channel/UCBpXO_QXhs6gbZEiXtR7Z6g</uri>
-  </author>
-  <published>2026-12-03T19:00:38+00:00</published>
-  <updated>2026-12-03T19:00:39+00:00</updated>
-  <media:group>
-   <media:title>السهم بـ5 جنيهات ولا بـ100 جنيه؟ إزاي تعرف السهم يستاهل الشراء؟</media:title>
-   <media:content url="https://www.youtube.com/v/SixERFqRQFA?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
-   <media:thumbnail url="https://i4.ytimg.com/vi/SixERFqRQFA/hqdefault.jpg" width="480" height="360"/>
-   <media:description></media:description>
-   <media:community>
-    <media:starRating count="0" average="0.00" min="1" max="5"/>
-    <media:statistics views="7"/>
    </media:community>
   </media:group>
  </entry>
