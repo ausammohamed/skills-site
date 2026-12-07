@@ -11,6 +11,29 @@
  </author>
  <published>2025-08-09T07:04:10+00:00</published>
  <entry>
+  <id>yt:video:XOv9jwtEfF4</id>
+  <yt:videoId>XOv9jwtEfF4</yt:videoId>
+  <yt:channelId>UCBpXO_QXhs6gbZEiXtR7Z6g</yt:channelId>
+  <title>«قاعدة الـ2 دقيقة اللي بتخلص تأجيلك»</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/XOv9jwtEfF4"/>
+  <author>
+   <name>مهارات النجاح</name>
+   <uri>https://www.youtube.com/channel/UCBpXO_QXhs6gbZEiXtR7Z6g</uri>
+  </author>
+  <published>2026-12-07T11:00:33+00:00</published>
+  <updated>2026-12-07T11:00:41+00:00</updated>
+  <media:group>
+   <media:title>«قاعدة الـ2 دقيقة اللي بتخلص تأجيلك»</media:title>
+   <media:content url="https://www.youtube.com/v/XOv9jwtEfF4?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i1.ytimg.com/vi/XOv9jwtEfF4/hqdefault.jpg" width="480" height="360"/>
+   <media:description></media:description>
+   <media:community>
+    <media:starRating count="0" average="0.00" min="1" max="5"/>
+    <media:statistics views="0"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
   <id>yt:video:9Ve95kH5dJo</id>
   <yt:videoId>9Ve95kH5dJo</yt:videoId>
   <yt:channelId>UCBpXO_QXhs6gbZEiXtR7Z6g</yt:channelId>
@@ -144,7 +167,7 @@
    <media:description></media:description>
    <media:community>
     <media:starRating count="0" average="0.00" min="1" max="5"/>
-    <media:statistics views="2"/>
+    <media:statistics views="3"/>
    </media:community>
   </media:group>
  </entry>
@@ -167,7 +190,7 @@
    <media:description></media:description>
    <media:community>
     <media:starRating count="0" average="0.00" min="1" max="5"/>
-    <media:statistics views="8"/>
+    <media:statistics views="10"/>
    </media:community>
   </media:group>
  </entry>
@@ -190,7 +213,7 @@
    <media:description></media:description>
    <media:community>
     <media:starRating count="0" average="0.00" min="1" max="5"/>
-    <media:statistics views="1"/>
+    <media:statistics views="2"/>
    </media:community>
   </media:group>
  </entry>
@@ -240,7 +263,7 @@
 
 #عقارات #سوق_العقارات #مصر #بيع_شقة #ريسيل #تسويق_عقاري</media:description>
    <media:community>
-    <media:starRating count="0" average="0.00" min="1" max="5"/>
+    <media:starRating count="1" average="5.00" min="1" max="5"/>
     <media:statistics views="18"/>
    </media:community>
   </media:group>
@@ -357,29 +380,6 @@
    <media:community>
     <media:starRating count="0" average="0.00" min="1" max="5"/>
     <media:statistics views="7"/>
-   </media:community>
-  </media:group>
- </entry>
- <entry>
-  <id>yt:video:oeJm2m_EacA</id>
-  <yt:videoId>oeJm2m_EacA</yt:videoId>
-  <yt:channelId>UCBpXO_QXhs6gbZEiXtR7Z6g</yt:channelId>
-  <title>ادة الـ21 يوم: حقيقة ولا خرافة</title>
-  <link rel="alternate" href="https://www.youtube.com/shorts/oeJm2m_EacA"/>
-  <author>
-   <name>مهارات النجاح</name>
-   <uri>https://www.youtube.com/channel/UCBpXO_QXhs6gbZEiXtR7Z6g</uri>
-  </author>
-  <published>2026-12-04T11:00:29+00:00</published>
-  <updated>2026-12-04T11:00:29+00:00</updated>
-  <media:group>
-   <media:title>ادة الـ21 يوم: حقيقة ولا خرافة</media:title>
-   <media:content url="https://www.youtube.com/v/oeJm2m_EacA?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
-   <media:thumbnail url="https://i4.ytimg.com/vi/oeJm2m_EacA/hqdefault.jpg" width="480" height="360"/>
-   <media:description></media:description>
-   <media:community>
-    <media:starRating count="0" average="0.00" min="1" max="5"/>
-    <media:statistics views="10"/>
    </media:community>
   </media:group>
  </entry>
