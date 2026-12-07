@@ -1,0 +1,86 @@
+{
+ "activities": [
+  {
+   "slug": "realestate",
+   "name": "العقارات",
+   "short": "مكتب أو وسيط عقاري وبيع الشقق",
+   "desc": "فيديوهات تخص شغل العقارات: إعلان الشقة، والتفاوض على السعر، وثقة الوسيط مع الناس.",
+   "groups": [
+    {
+     "title": "",
+     "key": "",
+     "ids": [
+      "q_7key6paqw",
+      "jN6MUceCEZU",
+      "Y86O8WKvBxI",
+      "IDpa7Fcm7Cc"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "maintenance",
+   "name": "صيانة العمارات",
+   "short": "شركة صيانة أو اتحاد ملاك",
+   "desc": "فيديو عن مشاكل الصيانة اللي بتتكرر في العمارات، وطريقة تفكير مختلفة لحلها.",
+   "groups": [
+    {
+     "title": "",
+     "key": "",
+     "ids": [
+      "mBB5ilnxMXw"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "all",
+   "name": "كل المشاريع",
+   "short": "مبيعات وتسويق وإدارة لأي نشاط",
+   "desc": "فيديوهات تنفع أي مشروع مهما كان نشاطه: البيع والتسعير، وجذب العملاء، وإدارة المشروع، وفلوسه.",
+   "groups": [
+    {
+     "title": "المبيعات والتسعير",
+     "key": "sales",
+     "ids": [
+      "qqn4NvgCnCI",
+      "sGoHZfBKndQ",
+      "cWfSQII441A",
+      "pfWSR-t3RBw",
+      "g-tTV9WjztM",
+      "waBNg4W_o8o",
+      "kdoBMgBCiLQ",
+      "Kuphy8dSqKY"
+     ]
+    },
+    {
+     "title": "التسويق وجذب العملاء",
+     "key": "marketing",
+     "ids": [
+      "q9byN_nQOfw",
+      "rFw7iaX9TwA",
+      "PVUWLf2f6Xs",
+      "eP1NqR83oUk"
+     ]
+    },
+    {
+     "title": "إدارة المشروع والتوسع",
+     "key": "mgmt",
+     "ids": [
+      "B1SEVoa1HdI",
+      "X4lKTTgZF_c",
+      "Avz-Of3n9Ns"
+     ]
+    },
+    {
+     "title": "فلوس المشروع",
+     "key": "money",
+     "ids": [
+      "5SWFqfNJB2c",
+      "tUc1PeA1jGI"
+     ]
+    }
+   ]
+  }
+ ]
+}

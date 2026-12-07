@@ -31,7 +31,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _b
-          cp tools/gen.py tools/classify.py tools/descriptions.json _b/
+          cp tools/gen.py tools/classify.py tools/mapgen.py tools/map.json tools/map_videos.json tools/map_texts.json tools/descriptions.json _b/
           CH=https://www.youtube.com/@SkillsSelf-growth
           for t in videos shorts; do
             ok=0
@@ -68,10 +68,11 @@ jobs:
           (cd _b && python3 gen.py)
           test -s _b/index.html
           test "$(ls _b/v | wc -l)" -gt 0
-          rm -rf v
+          rm -rf v m
           rm -f ./*.html
           cp _b/*.html .
           cp -r _b/v .
+          cp -r _b/m .
           cp _b/videos.json _b/shorts.json _b/feed.xml tools/
           rm -rf _b
 
@@ -93,7 +94,7 @@ jobs:
           set -euo pipefail
           mkdir _site
           cp ./*.html _site/
-          cp -r assets v _site/
+          cp -r assets v m _site/
           touch _site/.nojekyll
 
       - uses: actions/upload-pages-artifact@v3

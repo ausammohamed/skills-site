@@ -1,4 +1,9 @@
 import json,re,html,os,datetime
+# تفضيلات صاحب الموقع في صياغة أي نص بيتولد من الأوصاف
+WORDING=[('أسهل في الفهم','أسهل في وضوح المعلومة')]
+def fixw(s):
+    for a,b in WORDING: s=s.replace(a,b)
+    return s
 from classify import *
 E=html.escape
 CH='https://www.youtube.com/@SkillsSelf-growth'
@@ -55,7 +60,7 @@ def shbtn(u,t,img=None,label='مشاركة',cls='',aria=None,site=None):
       +f' aria-label="{E(aria)}">{SHARE_ICON}'
       +(f'<span>{E(label)}</span>' if label else '')+'</button>')
 SITE_SHARE=shbtn(SITE,'مهارات النجاح | Self Growth',SITE+'assets/logo.png',None,'icon','مشاركة الموقع')
-NAV=[('index.html','الرئيسية'),('categories.html','الأقسام'),('start.html','ابدأ من هنا'),('videos.html','الفيديوهات'),('shorts.html','الشورتس'),('skills.html','المهارات'),('self-growth.html','التطوير الذاتي'),('life-success.html','النجاح في الحياة'),('about.html','من نحن')]
+NAV=[('index.html','الرئيسية'),('categories.html','الأقسام'),('map.html','خريطة مشروعك'),('start.html','ابدأ من هنا'),('videos.html','الفيديوهات'),('shorts.html','الشورتس'),('skills.html','المهارات'),('self-growth.html','التطوير الذاتي'),('life-success.html','النجاح في الحياة'),('about.html','من نحن')]
 def head(title,desc,active,path='',base=False,img=None,imgw=1200,imgh=630,ogtype='website'):
     BASE='<base href="../">' if base else ''
     CANON=SITE+path if path else SITE
@@ -128,7 +133,7 @@ def catcard(c):
     n,s=CATINFO[c]; v,sh=cnt[c]['V'],cnt[c]['S']
     return (f'<a class="ccard" href="cat-{c}.html" style="--c:{COL[c]}"><span class="cimg"><img src="assets/cat-{c}.jpg" alt="" loading="lazy" width="433" height="272"><span class="cnt">{v+sh} مقطع</span><span class="cband" style="font-size:{FIT.get(n,5.0):.2f}cqw">{n}</span><img class="clogo" src="assets/logo.png" alt="" width="34" height="34"></span>'
       f'<span class="cbody"><span class="cinfo"><strong>{n}</strong><small>{v} فيديو · {sh} شورت</small></span><span class="go">←</span></span></a>')
-def w(name,s): open(name,'w',encoding='utf8').write(s)
+def w(name,s): open(name,'w',encoding='utf8').write(fixw(s))
 TV,TS=NV,NS
 feat=[('<svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="26" r="16" stroke="#e11d48"/><circle cx="22" cy="26" r="9" stroke="#f97316"/><circle cx="22" cy="26" r="3" fill="#e11d48" stroke="none"/><path d="M22 26 40 8M34 8h6v6" stroke="#0d2257"/></svg>','تحقيق التوازن<br>بين العمل والحياة'),('<svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M17 33c0-3-5-6-5-12a12 12 0 0 1 24 0c0 6-5 9-5 12z" fill="#fde047" stroke="#f59e0b"/><path d="M18 39h12M20 44h8" stroke="#0d2257"/><path d="M24 3v3M7 9l2 2M41 9l-2 2" stroke="#f59e0b"/></svg>','أفكار ملهمة<br>للحياة الأفضل'),('<svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="28" width="8" height="14" rx="1.500" fill="#4ade80"/><rect x="20" y="20" width="8" height="22" rx="1.500" fill="#22c55e"/><rect x="34" y="10" width="8" height="32" rx="1.500" fill="#16a34a"/><path d="M6 20 20 10l8 5 14-10" stroke="#0d2257" stroke-width="3"/></svg>','تطوير المهارات<br>وبناء القدرات'),('<svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6h20v12a10 10 0 0 1-20 0z" fill="#fbbf24" stroke="#d97706"/><path d="M14 10H7v4a7 7 0 0 0 7 7M34 10h7v4a7 7 0 0 1-7 7" stroke="#d97706"/><path d="M24 28v7M16 42h16M18 35h12v7H18z" fill="#fbbf24" stroke="#d97706"/></svg>','خطوات بسيطة<br>لتحقيق النجاح'),('<svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l8-6 10 4 6-2 8 4 8 2v10l-8 2" stroke="#1d4ed8"/><path d="M4 18v12l8 2 8 8 4-2 4 4 5-3-2-4" stroke="#0d2257" fill="#bfdbfe"/><path d="M22 16l6 8a4 4 0 0 1-6 5l-6-6" stroke="#1d4ed8"/></svg>','نصائح عملية<br>لتطبيقها في حياتك')]
 # ---- index
@@ -175,7 +180,7 @@ os.makedirs('v',exist_ok=True)
 def fmt(d):
     out=[]
     for line in d.split('\n'):
-        line=line.strip()
+        line=fixw(line.strip())
         if not line: continue
         if line.startswith('#'):
             out.append('<p class="tags">'+' '.join(f'<span>{E(t)}</span>' for t in line.split())+'</p>')
@@ -186,12 +191,12 @@ def fmt(d):
 for i in items:
     if i['k']!='V' or i['id'] not in DESC: continue
     n,_=CATINFO[i['c']]
-    p=head(f"{i['t']} | Self Growth",DESC[i['id']].split('\n')[0][:150],'',base=True,path=f"v/{i['id']}.html",img=f"https://i.ytimg.com/vi/{i['id']}/hqdefault.jpg",imgw=480,imgh=360,ogtype='video.other')
+    p=head(f"{i['t']} | Self Growth",fixw(DESC[i['id']].split('\n')[0])[:150],'',base=True,path=f"v/{i['id']}.html",img=f"https://i.ytimg.com/vi/{i['id']}/hqdefault.jpg",imgw=480,imgh=360,ogtype='video.other')
     p+=f'''<main class="wrap vpage" style="--c:{COL[i['c']]}"><nav class="crumb"><a href="index.html">الرئيسية</a> / <a href="cat-{i['c']}.html">{n}</a> / <span>تفاصيل الفيديو</span></nav>
 <article class="vdetail"><a class="vthumb" href="{url(i)}" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/{i['id']}/hqdefault.jpg" alt="" width="480" height="360"><span class="play on" aria-hidden="true"></span></a>
 <div class="vinfo"><h1>{E(i['t'])}</h1><div class="vdesc">{fmt(DESC[i['id']])}</div>
-<div class="vbtns"><a class="btn yt" href="{url(i)}" target="_blank" rel="noopener noreferrer">▶ شاهد على يوتيوب</a>{shbtn(url(i),i['t'],thumb(i),'مشاركة',cls='lg',aria='مشاركة الفيديو',site=SITE)}</div></div></article></main>'''+foot()
-    open(f"v/{i['id']}.html",'w',encoding='utf8').write(p)
+<div class="epcta v"><span class="epctatxt">الحلقة دي هتفرق في شغلك</span><div class="vbtns"><a class="btn yt" href="{url(i)}" target="_blank" rel="noopener noreferrer">ابدأ بخطوة</a>{shbtn(url(i),i['t'],thumb(i),'مشاركة',cls='lg',aria='مشاركة الفيديو',site=SITE)}</div></div></div></article></main>'''+foot()
+    open(f"v/{i['id']}.html",'w',encoding='utf8').write(fixw(p))
 # ---- hubs
 def hub(fn,title,sub,cats):
     p=head(f'{title} | Self Growth',sub,fn,path=fn)
@@ -785,5 +790,103 @@ if len(allS)>24: sp+='<div class="more"><button class="btn ghost" data-more="all
 sp+=f'<p class="note">القناة تضم {TS} شورت، منها {UNT} شورت بدون عنوان على يوتيوب (يظهر بتاريخ النشر) ولم تُعرض هنا.</p>'
 sp+='</main>'+foot()
 w('shorts.html',sp)
+
+# ---- خريطة مشروعك
+import mapgen
+MAP=mapgen.load()
+MAPVID=mapgen.load_videos()
+MAPTEXT=mapgen.load_texts()
+def mv(vid):
+    i=byid.get(vid)
+    if i: return {'id':vid,'t':i['t'],'d':i.get('d'),'k':'V'}
+    s=MAPVID.get(vid)
+    if not s: return None
+    return {'id':vid,'t':s['t'],'d':s.get('d'),'k':'V'}
+def map_cover(a):
+    for g in a['groups']:
+        for vid in g['ids']:
+            if vid in byid: return vid
+    return None
+def map_share(path,title,img):
+    return shbtn(SITE+path,title,img,'مشاركة',aria='مشاركة الصفحة',site=SITE)
+def acard(a):
+    cov=map_cover(a); img=(f'https://i.ytimg.com/vi/{cov}/hqdefault.jpg' if cov else 'assets/og.jpg')
+    return (f'<div class="mcard act"><a class="mlink" href="map-{a["slug"]}.html">'
+      f'<span class="mimg"><img src="{img}" alt="" loading="lazy" width="480" height="360"></span>'
+      f'<span class="mbody"><span class="mt at">{E(a["name"])}</span><span class="msub">{E(a.get("short",""))}</span>'
+      f'<span class="mg">دليل عملي بالخطوات</span><span class="mcount">{mapgen.count(a)} فيديو</span></span></a>'
+      f'<div class="vfoot">{map_share("map-"+a["slug"]+".html",a["name"],SITE+img)}</div></div>')
+def mcard(vid):
+    i=mv(vid)
+    if not i: return ''
+    d=dur(i['d']); img=f'https://i.ytimg.com/vi/{vid}/hqdefault.jpg'
+    return (f'<div class="mcard"><a class="mlink" href="m/{vid}.html">'
+      f'<span class="mimg"><img src="{img}" alt="" loading="lazy" width="480" height="360">'
+      f'<span class="play" aria-hidden="true"></span>'
+      +(f'<span class="dur">{d}</span>' if d else '')
+      +f'</span><span class="mbody"><span class="mt">{E(i["t"])}</span><span class="mg">دليل عملي بالخطوات</span></span></a>'
+      f'<div class="vfoot">{map_share("m/"+vid+".html",i["t"],SITE+img)}</div></div>')
+def ep_content(vid):
+    d=DESC.get(vid)
+    if not d: return None
+    body=[fixw(l.strip()) for l in d.split('\n') if l.strip() and not l.strip().startswith('#')]
+    bullets=[l.lstrip('-• ').strip() for l in body if l[:1] in '-•']
+    SKIP=('مناسب ل','مفيد ل','الكلام موجه','الفيديو موجه','ومفيد','وكمان لو','ومفيد كمان')
+    plain=[l for l in body if l[:1] not in '-•' and not l.rstrip().endswith(':') and not l.startswith(SKIP)]
+    steps=[l for l in body if re.match(r'^\d+[\.\)]',l)]
+    return {'sum':plain[:2],'key':(bullets if len(bullets)>=2 else plain[2:5])[:3],'steps':steps}
+MAPINTRO=['كل مشروع ناجح بيبدأ بفهم صحيح لطبيعة السوق واحتياجات العملاء.',
+'في «خريطة مشروعك» بنقدم لك دليلك العملي لاكتشاف أسرار النجاح في مختلف الأنشطة التجارية، من المحلات والمطاعم ومعارض السيارات إلى المشروعات الخدمية والتجارية.',
+'هتتعرف على أهم التحديات اللي بتواجه أصحاب المشروعات، وأسباب ضعف المبيعات وتراجع الأرباح، وإزاي تطور الإدارة والتسويق وتكسب ثقة العملاء وتستغل فرص السوق.',
+'من فهم مشروعك إلى تطويره.. خطوات عملية تساعدك تتجنب الأخطاء، وتكتشف الفرص، وتبني مشروعًا أكثر نجاحًا واستقرارًا.']
+mp=head('خريطة مشروعك | أسرار النجاح','دليلك العملي لاكتشاف أسرار النجاح في مختلف الأنشطة التجارية.','map.html',path='map.html')
+mp+='<main><section class="maphero"><div class="wrap"><h1>خريطة مشروعك</h1><div class="ms">أسرار النجاح</div>'
+mp+=''.join(f'<p>{p}</p>' for p in MAPINTRO)
+mp+='</div></section><section class="wrap mapbody"><div class="mapsec"><span class="bar"></span><h2>اختر نشاطك</h2></div><div class="agrid">'
+mp+=''.join(acard(a) for a in MAP['activities'])
+mp+='</div><p class="note">القسم بيزيد كل ما ينزل فيديو جديد على القناة يخص نشاط جديد.</p></section></main>'+foot()
+w('map.html',mp)
+for a in MAP['activities']:
+    ap=head(f"{a['name']} | خريطة مشروعك",a['desc'],'map.html',path=f"map-{a['slug']}.html")
+    inner=''
+    for g in a['groups']:
+        ids=[v for v in g['ids'] if mv(v)]
+        if not ids: continue
+        if g.get('title'): inner+=f'<div class="mapsec"><span class="bar"></span><h2>{E(g["title"])}</h2></div>'
+        inner+='<div class="mgrid">'+''.join(mcard(v) for v in ids)+'</div>'
+    ap+=f'<main class="wrap mapbody"><nav class="crumb"><a href="index.html">الرئيسية</a> / <a href="map.html">خريطة مشروعك</a> / <span>{E(a["name"])}</span></nav>'
+    ap+=f'<div class="acthead"><h1>{E(a["name"])}</h1><p>{E(a["desc"])}</p><span class="mcount">{mapgen.count(a)} فيديو</span></div>'+inner+'</main>'+foot()
+    w(f"map-{a['slug']}.html",ap)
+# ---- صفحات الحلقات
+def _step(x):
+    return re.sub(r'^[0-9]+[\.\)]\s*','',x)
+os.makedirs('m',exist_ok=True)
+for a in MAP['activities']:
+    for g in a['groups']:
+        for vid in g['ids']:
+            i=mv(vid)
+            if not i: continue
+            c=ep_content(vid)
+            ttl=f"{i['t']} | خريطة مشروعك"
+            sumtxt=MAPTEXT.get(vid) or (' '.join(c['sum']) if c and c['sum'] else '')
+            dsc=(sumtxt or i['t'])[:150]
+            ep=head(ttl,dsc,'map.html',base=True,path=f"m/{vid}.html",img=f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",imgw=480,imgh=360,ogtype='video.other')
+            ep+=f'<main class="wrap epage"><nav class="crumb"><a href="index.html">الرئيسية</a> / <a href="map.html">خريطة مشروعك</a> / <a href="map-{a["slug"]}.html">{E(a["name"])}</a> / <span>الحلقة</span></nav>'
+            ep+=f'<article class="epis"><h1>{E(i["t"])}</h1>'
+            if sumtxt:
+                ep+=f'<div class="epsum"><b>الحل</b><p>{E(sumtxt)}</p></div>'
+            ep+=(f'<div class="epvideo" data-video="{vid}"><button type="button" class="epfacade" aria-label="شغّل الفيديو">'
+                 f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="{E(i["t"])}" width="480" height="360">'
+                 f'<span class="epplay" aria-hidden="true"></span></button>'
+                 f'<noscript><a class="epnojs" href="{url(i)}" target="_blank" rel="noopener noreferrer">شاهد الحلقة على يوتيوب</a></noscript></div>')
+            if not sumtxt:
+                ep+='<p class="epnote">محتوى الحلقة التفصيلي لسه مش متاح. الفيديو نفسه فيه الشرح كامل.</p>'
+            if c and c['key']:
+                ep+='<h2 class="epsec">أهم ٣ حاجات تبدأ بها</h2><ol class="eplist">'+''.join(f'<li>{E(x)}</li>' for x in c['key'])+'</ol>'
+            if c and c['steps']:
+                ep+='<h2 class="epsec">الخطوات</h2><ol class="eplist">'+''.join('<li>'+E(_step(x))+'</li>' for x in c['steps'])+'</ol>'
+            ep+='<div class="epcta"><span class="epctatxt">الحلقة دي هتفرق في شغلك</span>'
+            ep+=f'<div class="epbtns"><a class="btn yt" href="{url(i)}" target="_blank" rel="noopener noreferrer">ابدأ بخطوة</a>{shbtn(SITE+f"m/{vid}.html",i["t"],thumb(i),"مشاركة",cls="lg",aria="مشاركة الحلقة",site=SITE)}</div></div></article></main>'+foot()
+            w(f'm/{vid}.html',ep)
 json.dump(dict(cnt=cnt,latest=[i['id'] for i in latestV+latestS],items=len(items),unt=UNT,shorts=len(allS)),open('/tmp/summary.json','w'))
 print(cnt,len(items),UNT,len(allS),[i['t'][:30] for i in latestV+latestS])

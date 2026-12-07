@@ -143,3 +143,19 @@ document.addEventListener('keydown',function(ev){
  if((ev.key==='Escape'||ev.keyCode===27)&&sheetEl&&!sheetEl.hidden){ev.preventDefault();close();}
 });
 })();
+
+/* حلقة: صورة الغلاف الأول، والفيديو بيتحمّل لما المستخدم يدوس */
+document.addEventListener('click',function(e){
+ var t=e.target, f=(t&&t.closest)?t.closest('.epfacade'):null;
+ if(!f) return;
+ var box=f.parentNode, id=box&&box.getAttribute?box.getAttribute('data-video'):null;
+ if(!id) return;
+ e.preventDefault();
+ var fr=document.createElement('iframe');
+ fr.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';
+ fr.title=f.getAttribute('aria-label')||'فيديو';
+ fr.setAttribute('allow','autoplay; encrypted-media; picture-in-picture');
+ fr.setAttribute('allowfullscreen','');
+ box.innerHTML='';
+ box.appendChild(fr);
+});
