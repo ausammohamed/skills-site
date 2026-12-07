@@ -2,6 +2,7 @@ import json,re,html,os,datetime
 from classify import *
 E=html.escape
 CH='https://www.youtube.com/@SkillsSelf-growth'
+FB='https://www.facebook.com/ahmed.62855'
 CATINFO={
 'money':('المال والثروة والدخل','money'),
 'success':('النجاح والتحفيز والتغيير','success'),
@@ -42,6 +43,7 @@ def dur(d):
     d=int(d); h,r=divmod(d,3600); m,s=divmod(r,60)
     return f"{h}:{m:02d}:{s:02d}" if h else f"{m}:{s:02d}"
 YT_ICON='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg>'
+FB_ICON='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.5 1.600-1.500h1.700V3.400c-.3 0-1.300-.1-2.400-.1-2.400 0-4 1.400-4 4.100v2.400H7.700V13h2.700v8z"/></svg>'
 SITE='https://selfgrowthskills.github.io/skills-site/'
 SHARE_ICON='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>'
 def shbtn(u,t,img=None,label='مشاركة',cls='',aria=None,site=None):
@@ -92,7 +94,7 @@ def head(title,desc,active,path='',base=False,img=None,imgw=1200,imgh=630,ogtype
 <a class="brand" href="index.html" aria-label="الرئيسية"><img src="assets/logo.png" alt="Self Growth" width="52" height="52"><span class="bname">مهارات النجاح</span></a>
 <button class="burger" aria-label="القائمة" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
 <nav id="nav" class="nav">{nav}</nav>
-<div class="soc"><a href="{CH}" target="_blank" rel="noopener noreferrer" class="yt" aria-label="يوتيوب">{YT_ICON}</a>{SITE_SHARE}</div>
+<div class="soc"><a href="{FB}" target="_blank" rel="noopener noreferrer" class="fb" aria-label="فيسبوك">{FB_ICON}</a><a href="{CH}" target="_blank" rel="noopener noreferrer" class="yt" aria-label="يوتيوب">{YT_ICON}</a>{SITE_SHARE}</div>
 </div></header>
 '''
 def foot():
@@ -764,7 +766,7 @@ page('faq.html','الأسئلة الشائعة',''.join(f'<details><summary>{q}<
 page('privacy.html','سياسة الخصوصية','''<p>نحترم خصوصيتك. هذا الموقع ثابت ولا يطلب منك إنشاء حساب ولا يجمع بياناتك الشخصية، ولا يعرض نماذج اشتراك أو تعليقات.</p>
 <h2>الصور والمقاطع</h2><p>تُحمّل صور المقاطع المصغرة من خوادم يوتيوب. عند الضغط على أي مقطع تنتقل إلى يوتيوب، وتسري هناك سياسة الخصوصية الخاصة بيوتيوب.</p>
 <h2>إحصائيات الزيارات</h2><p>نستخدم أداة إحصائيات بسيطة تحافظ على الخصوصية (GoatCounter) لمعرفة عدد الزيارات فقط. لا تستخدم ملفات تعريف الارتباط ولا تخزّن بيانات شخصية.</p>
-<h2>روابط خارجية</h2><p>يحتوي الموقع على روابط إلى يوتيوب. نحن غير مسؤولين عن سياسات الخصوصية في المواقع الخارجية.</p>
+<h2>روابط خارجية</h2><p>يحتوي الموقع على روابط إلى يوتيوب وفيسبوك. نحن غير مسؤولين عن سياسات الخصوصية في المواقع الخارجية.</p>
 <h2>محتوى الاستثمار</h2><p>المحتوى المتعلق بالأسهم والاستثمار تعليمي فقط، وليس نصيحة مالية.</p>''')
 w('404.html',head('الصفحة غير موجودة | Self Growth','404','',path='404.html')+'<main class="wrap prose" style="text-align:center"><h1>الصفحة غير موجودة</h1><p><a class="btn" href="index.html">العودة للرئيسية</a></p></main>'+foot())
 # ---- videos page
