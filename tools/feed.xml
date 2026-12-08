@@ -11,6 +11,29 @@
  </author>
  <published>2025-08-09T07:04:10+00:00</published>
  <entry>
+  <id>yt:video:3NoG0tqHczw</id>
+  <yt:videoId>3NoG0tqHczw</yt:videoId>
+  <yt:channelId>UCBpXO_QXhs6gbZEiXtR7Z6g</yt:channelId>
+  <title>«الـDeep Work: ساعة واحدة بتساوي يوم»</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/3NoG0tqHczw"/>
+  <author>
+   <name>مهارات النجاح</name>
+   <uri>https://www.youtube.com/channel/UCBpXO_QXhs6gbZEiXtR7Z6g</uri>
+  </author>
+  <published>2026-12-07T19:00:15+00:00</published>
+  <updated>2026-12-07T19:00:16+00:00</updated>
+  <media:group>
+   <media:title>«الـDeep Work: ساعة واحدة بتساوي يوم»</media:title>
+   <media:content url="https://www.youtube.com/v/3NoG0tqHczw?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i4.ytimg.com/vi/3NoG0tqHczw/hqdefault.jpg" width="480" height="360"/>
+   <media:description></media:description>
+   <media:community>
+    <media:starRating count="0" average="0.00" min="1" max="5"/>
+    <media:statistics views="1"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
   <id>yt:video:919E4ZMtgK4</id>
   <yt:videoId>919E4ZMtgK4</yt:videoId>
   <yt:channelId>UCBpXO_QXhs6gbZEiXtR7Z6g</yt:channelId>
@@ -29,7 +52,7 @@
    <media:description></media:description>
    <media:community>
     <media:starRating count="0" average="0.00" min="1" max="5"/>
-    <media:statistics views="0"/>
+    <media:statistics views="2"/>
    </media:community>
   </media:group>
  </entry>
@@ -52,7 +75,7 @@
    <media:description></media:description>
    <media:community>
     <media:starRating count="0" average="0.00" min="1" max="5"/>
-    <media:statistics views="0"/>
+    <media:statistics views="1"/>
    </media:community>
   </media:group>
  </entry>
@@ -121,7 +144,7 @@
    <media:description></media:description>
    <media:community>
     <media:starRating count="1" average="5.00" min="1" max="5"/>
-    <media:statistics views="21"/>
+    <media:statistics views="20"/>
    </media:community>
   </media:group>
  </entry>
@@ -144,7 +167,7 @@
    <media:description></media:description>
    <media:community>
     <media:starRating count="0" average="0.00" min="1" max="5"/>
-    <media:statistics views="11"/>
+    <media:statistics views="12"/>
    </media:community>
   </media:group>
  </entry>
@@ -287,7 +310,7 @@
 #عقارات #سوق_العقارات #مصر #بيع_شقة #ريسيل #تسويق_عقاري</media:description>
    <media:community>
     <media:starRating count="1" average="5.00" min="1" max="5"/>
-    <media:statistics views="21"/>
+    <media:statistics views="24"/>
    </media:community>
   </media:group>
  </entry>
@@ -357,29 +380,6 @@
    <media:community>
     <media:starRating count="0" average="0.00" min="1" max="5"/>
     <media:statistics views="5"/>
-   </media:community>
-  </media:group>
- </entry>
- <entry>
-  <id>yt:video:bUQ4nFb9s3Y</id>
-  <yt:videoId>bUQ4nFb9s3Y</yt:videoId>
-  <yt:channelId>UCBpXO_QXhs6gbZEiXtR7Z6g</yt:channelId>
-  <title>الاجتماع اللي سكت فيه / ليه الفكرة بتروح لغيرك؟</title>
-  <link rel="alternate" href="https://www.youtube.com/shorts/bUQ4nFb9s3Y"/>
-  <author>
-   <name>مهارات النجاح</name>
-   <uri>https://www.youtube.com/channel/UCBpXO_QXhs6gbZEiXtR7Z6g</uri>
-  </author>
-  <published>2026-12-04T17:20:13+00:00</published>
-  <updated>2026-12-04T17:20:14+00:00</updated>
-  <media:group>
-   <media:title>الاجتماع اللي سكت فيه / ليه الفكرة بتروح لغيرك؟</media:title>
-   <media:content url="https://www.youtube.com/v/bUQ4nFb9s3Y?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
-   <media:thumbnail url="https://i3.ytimg.com/vi/bUQ4nFb9s3Y/hqdefault.jpg" width="480" height="360"/>
-   <media:description></media:description>
-   <media:community>
-    <media:starRating count="0" average="0.00" min="1" max="5"/>
-    <media:statistics views="7"/>
    </media:community>
   </media:group>
  </entry>
