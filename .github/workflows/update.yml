@@ -95,6 +95,7 @@ jobs:
           mkdir _site
           cp ./*.html _site/
           cp -r assets v m _site/
+          if [ -d preview ]; then cp -r preview _site/; fi
           touch _site/.nojekyll
 
       - uses: actions/upload-pages-artifact@v3
