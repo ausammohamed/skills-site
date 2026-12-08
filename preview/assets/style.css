@@ -397,7 +397,8 @@ body.shopen{overflow:hidden}
 /* قايمة الأنشطة: لوحة فيها 7 مجموعات وأدلتها */
 .mapsec{position:relative}
 .actdd{position:static}
-.actddpanel{position:absolute;z-index:40;top:calc(100% + 10px);left:0;right:0;max-height:74vh;overflow:auto;padding:6px 18px 10px;background:#fff;border:1px solid #e3ebfa;border-radius:14px;box-shadow:0 18px 40px #0d225726}
+.actdd[open]{flex:1 0 100%}
+.actddpanel{position:static;margin-top:10px;padding:6px 18px 10px;background:#fff;border:1px solid #e3ebfa;border-radius:14px;box-shadow:0 10px 26px #0d225714}
 .agrp{border-bottom:1px solid #eef3fb;padding:0}
 .agrp:last-child{border-bottom:0}
 .agrp summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 6px;font-size:17px;font-weight:800;color:#0d2257;line-height:1.45;user-select:none;-webkit-tap-highlight-color:transparent;border-radius:8px}
