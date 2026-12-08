@@ -803,6 +803,8 @@ import mapgen
 MAP=mapgen.load()
 MAPVID=mapgen.load_videos()
 MAPTEXT=mapgen.load_texts()
+_gp_path=next((x for x in ('tools/guides.json','guides.json','../tools/guides.json') if os.path.exists(x)),'tools/guides.json')
+GUIDES=json.load(open(_gp_path,encoding='utf8'))['groups']
 def mv(vid):
     i=byid.get(vid)
     if i: return {'id':vid,'t':i['t'],'d':i.get('d'),'k':'V'}
@@ -849,12 +851,19 @@ MAPINTRO=['كل مشروع ناجح بيبدأ بفهم صحيح لطبيعة ا
 mp=head('خريطة مشروعك | أسرار النجاح','دليلك العملي لاكتشاف أسرار النجاح في مختلف الأنشطة التجارية.','map.html',path='map.html')
 mp+='<main><section class="maphero"><div class="wrap"><h1>خريطة مشروعك</h1><div class="ms">أسرار النجاح</div>'
 mp+=''.join(f'<p>{p}</p>' for p in MAPINTRO)
-_dditems=''.join(f'<li><a href="map-{a["slug"]}.html">{E(a["name"])}</a></li>' for a in MAP['activities'])
+_gp=[]
+for _g in GUIDES:
+    _links=''.join(f'<li><a href="map-guide-{x["slug"]}.html">{E(x["name"])}</a></li>' for x in _g['guides'])
+    _gp.append('<details class="agrp"><summary><span class="agrpt">'+E(_g["name"])+'</span>'
+               '<svg class="chev" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">'
+               '<path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" '
+               'stroke-linecap="round" stroke-linejoin="round"/></svg></summary>'
+               '<ul>'+_links+'</ul></details>')
 _dd=('<details class="actdd"><summary aria-haspopup="true">الأنشطة'
      '<svg class="chev" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">'
      '<path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-     f'</summary><ul class="actddlist">{_dditems}</ul></details>')
-mp+='</div></section><section class="wrap mapbody"><div class="mapsec"><span class="bar"></span><h2>اختر نشاطك</h2>'+_dd+'</div><div class="agrid">'
+     '</summary><div class="actddpanel">'+''.join(_gp)+'</div></details>')
+mp+='</div></section><section class="wrap mapbody"><div class="mapsec"><span class="bar"></span><h2>حدد نشاط مشروعك</h2>'+_dd+'</div><div class="agrid">'
 mp+=''.join(acard(a) for a in MAP['activities'])
 mp+='</div><p class="note">القسم بيزيد كل ما ينزل فيديو جديد على القناة يخص نشاط جديد.</p></section></main>'+foot()
 w('map.html',mp)
@@ -869,6 +878,18 @@ for a in MAP['activities']:
     ap+=f'<main class="wrap mapbody"><nav class="crumb"><a href="index.html">الرئيسية</a> / <a href="map.html">خريطة مشروعك</a> / <span>{E(a["name"])}</span></nav>'
     ap+=f'<div class="acthead"><h1>{E(a["name"])}</h1><p>{E(a["desc"])}</p><span class="mcount">{vcount(mapgen.count(a))}</span></div>'+inner+'</main>'+foot()
     w(f"map-{a['slug']}.html",ap)
+# ---- صفحات الأدلة
+for _g in GUIDES:
+    for _x in _g['guides']:
+        _p='map-guide-%s.html'%_x['slug']
+        _h=head(f"{_x['name']} | خريطة مشروعك",_x['name']+' ضمن '+_g['name']+' — دليل عملي لأصحاب المشروعات.','map.html',path=_p)
+        _h+=(f'<main class="wrap mapbody"><nav class="crumb"><a href="index.html">الرئيسية</a> / '
+             f'<a href="map.html">خريطة مشروعك</a> / <span>{E(_g["name"])}</span> / <span>{E(_x["name"])}</span></nav>'
+             f'<div class="acthead"><h1>{E(_x["name"])}</h1>'
+             f'<span class="mcount">{E(_g["name"])}</span></div>'
+             f'<p class="epnote">محتوى الدليل التفصيلي لسه بيتجهّز. هيتضاف هنا أول ما يكون جاهز.</p>'
+             f'<a class="nextp" href="map.html"><b>← رجوع لخريطة مشروعك</b></a></main>'+foot())
+        w(_p,_h)
 # ---- صفحات الحلقات
 def _step(x):
     return re.sub(r'^[0-9]+[\.\)]\s*','',x)
