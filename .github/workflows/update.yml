@@ -74,6 +74,7 @@ jobs:
           cp -r _b/v .
           cp -r _b/m .
           cp _b/videos.json _b/shorts.json _b/feed.xml tools/
+          if [ -f tools/filter.html ]; then cp tools/filter.html filter.html; fi
           rm -rf _b
 
       - name: Commit if changed

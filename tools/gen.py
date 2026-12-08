@@ -851,6 +851,7 @@ MAPINTRO=['كل مشروع ناجح بيبدأ بفهم صحيح لطبيعة ا
 mp=head('خريطة مشروعك | أسرار النجاح','دليلك العملي لاكتشاف أسرار النجاح في مختلف الأنشطة التجارية.','map.html',path='map.html')
 mp+='<main><section class="maphero"><div class="wrap"><h1>خريطة مشروعك</h1><div class="ms">أسرار النجاح</div>'
 mp+=''.join(f'<p>{p}</p>' for p in MAPINTRO)
+mp+='<p class="topfilter"><a class="btn ghost" href="filter.html">كل الفيديوهات (١٧٦) — فلتر</a></p>'
 _gp=[]
 for _g in GUIDES:
     _links=''.join(f'<li><a href="map-guide-{x["slug"]}.html">{E(x["name"])}</a></li>' for x in _g['guides'])
