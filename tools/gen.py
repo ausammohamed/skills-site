@@ -803,6 +803,8 @@ import mapgen
 MAP=mapgen.load()
 MAPVID=mapgen.load_videos()
 MAPTEXT=mapgen.load_texts()
+_gvpath=next((x for x in ('tools/guide_videos.json','guide_videos.json','../tools/guide_videos.json') if os.path.exists(x)),None)
+GV=json.load(open(_gvpath,encoding='utf8')) if _gvpath else {'guides':{},'all':[]}
 _gp_path=next((x for x in ('tools/guides.json','guides.json','../tools/guides.json') if os.path.exists(x)),'tools/guides.json')
 GUIDES=json.load(open(_gp_path,encoding='utf8'))['groups']
 def mv(vid):
@@ -825,16 +827,17 @@ def acard(a):
       f'<span class="mbody"><span class="mt at">{E(a["name"])}</span><span class="msub">{E(a.get("short",""))}</span>'
       f'<span class="mg">دليل عملي بالخطوات</span><span class="mcount">{vcount(mapgen.count(a))}</span></span></a>'
       f'<div class="vfoot">{map_share("map-"+a["slug"]+".html",a["name"],SITE+img)}</div></div>')
-def mcard(vid):
+def mcard(vid,t=None):
     i=mv(vid)
     if not i: return ''
+    ttl=t or i['t']
     d=dur(i['d']); img=f'https://i.ytimg.com/vi/{vid}/hqdefault.jpg'
     return (f'<div class="mcard"><a class="mlink" href="m/{vid}.html">'
       f'<span class="mimg"><img src="{img}" alt="" loading="lazy" width="480" height="360">'
       f'<span class="play" aria-hidden="true"></span>'
       +(f'<span class="dur">{d}</span>' if d else '')
-      +f'</span><span class="mbody"><span class="mt">{E(i["t"])}</span><span class="mg">دليل عملي بالخطوات</span></span></a>'
-      f'<div class="vfoot">{map_share("m/"+vid+".html",i["t"],SITE+img)}</div></div>')
+      +f'</span><span class="mbody"><span class="mt">{E(ttl)}</span><span class="mg">دليل عملي بالخطوات</span></span></a>'
+      f'<div class="vfoot">{map_share("m/"+vid+".html",ttl,SITE+img)}</div></div>')
 def ep_content(vid):
     d=DESC.get(vid)
     if not d: return None
@@ -879,7 +882,14 @@ for a in MAP['activities']:
         if g.get('title'): inner+=f'<div class="mapsec"><span class="bar"></span><h2>{E(g["title"])}</h2></div>'
         inner+='<div class="mgrid">'+''.join(mcard(v) for v in ids)+'</div>'
     ap+=f'<main class="wrap mapbody"><nav class="crumb"><a href="index.html">الرئيسية</a> / <a href="map.html">خريطة مشروعك</a> / <span>{E(a["name"])}</span></nav>'
-    ap+=f'<div class="acthead"><h1>{E(a["name"])}</h1><p>{E(a["desc"])}</p><span class="mcount">{vcount(mapgen.count(a))}</span></div>'+inner+'</main>'+foot()
+    _cnt=mapgen.count(a)
+    if a['slug']=='all' and GV.get('all'):
+        inner=''
+        for _grp in GV['all']:
+            inner+=f'<div class="mapsec"><span class="bar"></span><h2>{E(_grp["name"])}</h2></div>'
+            inner+='<div class="mgrid">'+''.join(mcard(v,t) for v,t in _grp['v'])+'</div>'
+        _cnt=sum(len(_g2['v']) for _g2 in GV['all'])
+    ap+=f'<div class="acthead"><h1>{E(a["name"])}</h1><p>{E(a["desc"])}</p><span class="mcount">{vcount(_cnt)}</span></div>'+inner+'</main>'+foot()
     w(f"map-{a['slug']}.html",ap)
 # ---- صفحات الأدلة
 def _gcard(x):
@@ -893,40 +903,59 @@ for _g in GUIDES:
              f'<a href="map.html">خريطة مشروعك</a> / <span>{E(_g["name"])}</span> / <span>{E(_x["name"])}</span></nav>'
              f'<div class="acthead"><h1>{E(_x["name"])}</h1>'
              f'<span class="mcount">{E(_g["name"])}</span></div>'
-             +_gcard(_x)+
-             f'<p class="epnote">محتوى الدليل التفصيلي لسه بيتجهّز. هيتضاف هنا أول ما يكون جاهز.</p>'
-             f'<a class="nextp" href="map.html"><b>← رجوع لخريطة مشروعك</b></a></main>'+foot())
+             +((f'<p class="gvline">{vcount(len(_gv["v"]))} في الدليل ده</p>'
+                f'<div class="mgrid">'+''.join(mcard(v,t) for v,t in _gv['v'])+'</div>')
+               if (_gv:=GV.get('guides',{}).get(_x['slug'])) and _gv.get('v') else
+               (_gcard(_x)+
+                '<p class="epnote">محتوى الدليل التفصيلي لسه بيتجهّز. هيتضاف هنا أول ما يكون جاهز.</p>'))
+             +f'<a class="nextp" href="map.html"><b>← رجوع لخريطة مشروعك</b></a></main>'+foot())
         w(_p,_h)
 # ---- صفحات الحلقات
 def _step(x):
     return re.sub(r'^[0-9]+[\.\)]\s*','',x)
 os.makedirs('m',exist_ok=True)
+def ep_write(vid,crumb,t=None):
+    i=mv(vid)
+    if not i: return False
+    title=t or i['t']
+    c=ep_content(vid)
+    ttl=f"{title} | خريطة مشروعك"
+    sumtxt=MAPTEXT.get(vid) or (' '.join(c['sum']) if c and c['sum'] else '')
+    dsc=(sumtxt or title)[:150]
+    ep=head(ttl,dsc,'map.html',base=True,path=f"m/{vid}.html",img=f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",imgw=480,imgh=360,ogtype='video.other')
+    ep+=f'<main class="wrap epage"><nav class="crumb"><a href="index.html">الرئيسية</a> / <a href="map.html">خريطة مشروعك</a> / {crumb} / <span>الحلقة</span></nav>'
+    ep+=f'<article class="epis"><h1>{E(title)}</h1>'
+    if sumtxt:
+        ep+=f'<div class="epsum"><b>الحل</b><p>{E(sumtxt)}</p></div>'
+    ep+=(f'<div class="epvideo" data-video="{vid}"><button type="button" class="epfacade" aria-label="شغّل الفيديو">'
+         f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="{E(title)}" width="480" height="360">'
+         f'<span class="epplay" aria-hidden="true"></span></button>'
+         f'<noscript><a class="epnojs" href="{url(i)}" target="_blank" rel="noopener noreferrer">شاهد الحلقة على يوتيوب</a></noscript></div>')
+    if not sumtxt:
+        ep+='<p class="epnote">محتوى الحلقة التفصيلي لسه مش متاح. الفيديو نفسه فيه الشرح كامل.</p>'
+    if c and c['key']:
+        ep+='<h2 class="epsec">أهم ٣ حاجات تبدأ بها</h2><ol class="eplist">'+''.join(f'<li>{E(x)}</li>' for x in c['key'])+'</ol>'
+    if c and c['steps']:
+        ep+='<h2 class="epsec">الخطوات</h2><ol class="eplist">'+''.join('<li>'+E(_step(x))+'</li>' for x in c['steps'])+'</ol>'
+    ep+='<div class="epcta"><span class="epctatxt">الحلقة دي هتفرق في شغلك</span>'
+    ep+=f'<div class="epbtns"><a class="btn yt" href="{url(i)}" target="_blank" rel="noopener noreferrer">ابدأ بخطوة</a>{shbtn(SITE+f"m/{vid}.html",title,thumb(i),"مشاركة",cls="lg",aria="مشاركة الحلقة",site=SITE)}</div></div></article></main>'+foot()
+    w(f'm/{vid}.html',ep)
+    return True
+_epdone=set()
 for a in MAP['activities']:
     for g in a['groups']:
         for vid in g['ids']:
-            i=mv(vid)
-            if not i: continue
-            c=ep_content(vid)
-            ttl=f"{i['t']} | خريطة مشروعك"
-            sumtxt=MAPTEXT.get(vid) or (' '.join(c['sum']) if c and c['sum'] else '')
-            dsc=(sumtxt or i['t'])[:150]
-            ep=head(ttl,dsc,'map.html',base=True,path=f"m/{vid}.html",img=f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",imgw=480,imgh=360,ogtype='video.other')
-            ep+=f'<main class="wrap epage"><nav class="crumb"><a href="index.html">الرئيسية</a> / <a href="map.html">خريطة مشروعك</a> / <a href="map-{a["slug"]}.html">{E(a["name"])}</a> / <span>الحلقة</span></nav>'
-            ep+=f'<article class="epis"><h1>{E(i["t"])}</h1>'
-            if sumtxt:
-                ep+=f'<div class="epsum"><b>الحل</b><p>{E(sumtxt)}</p></div>'
-            ep+=(f'<div class="epvideo" data-video="{vid}"><button type="button" class="epfacade" aria-label="شغّل الفيديو">'
-                 f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="{E(i["t"])}" width="480" height="360">'
-                 f'<span class="epplay" aria-hidden="true"></span></button>'
-                 f'<noscript><a class="epnojs" href="{url(i)}" target="_blank" rel="noopener noreferrer">شاهد الحلقة على يوتيوب</a></noscript></div>')
-            if not sumtxt:
-                ep+='<p class="epnote">محتوى الحلقة التفصيلي لسه مش متاح. الفيديو نفسه فيه الشرح كامل.</p>'
-            if c and c['key']:
-                ep+='<h2 class="epsec">أهم ٣ حاجات تبدأ بها</h2><ol class="eplist">'+''.join(f'<li>{E(x)}</li>' for x in c['key'])+'</ol>'
-            if c and c['steps']:
-                ep+='<h2 class="epsec">الخطوات</h2><ol class="eplist">'+''.join('<li>'+E(_step(x))+'</li>' for x in c['steps'])+'</ol>'
-            ep+='<div class="epcta"><span class="epctatxt">الحلقة دي هتفرق في شغلك</span>'
-            ep+=f'<div class="epbtns"><a class="btn yt" href="{url(i)}" target="_blank" rel="noopener noreferrer">ابدأ بخطوة</a>{shbtn(SITE+f"m/{vid}.html",i["t"],thumb(i),"مشاركة",cls="lg",aria="مشاركة الحلقة",site=SITE)}</div></div></article></main>'+foot()
-            w(f'm/{vid}.html',ep)
+            if ep_write(vid, f'<a href="map-{a["slug"]}.html">{E(a["name"])}</a>'):
+                _epdone.add(vid)
+for _gs,_gv in GV.get('guides',{}).items():
+    for _id,_t in _gv['v']:
+        if _id in _epdone: continue
+        if ep_write(_id, f'<a href="map-guide-{_gs}.html">{E(_gv["name"])}</a>', _t):
+            _epdone.add(_id)
+for _grp in GV.get('all',[]):
+    for _id,_t in _grp['v']:
+        if _id in _epdone: continue
+        if ep_write(_id, '<a href="map-all.html">كل المشاريع</a>', _t):
+            _epdone.add(_id)
 json.dump(dict(cnt=cnt,latest=[i['id'] for i in latestV+latestS],items=len(items),unt=UNT,shorts=len(allS)),open('/tmp/summary.json','w'))
 print(cnt,len(items),UNT,len(allS),[i['t'][:30] for i in latestV+latestS])

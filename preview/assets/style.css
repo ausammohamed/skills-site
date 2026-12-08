@@ -412,3 +412,5 @@ body.shopen{overflow:hidden}
 .agrp a{display:block;padding:9px 12px;border-radius:8px;font-size:14px;font-weight:600;color:#33507a;text-decoration:none;line-height:1.55}
 .agrp a:hover,.agrp a:focus-visible{background:#f2f6ff;color:#0d2257;outline:none}
 .maphero .topfilter{margin:18px 0 0}
+
+.gvline{font-size:14px;font-weight:800;color:#1d4ed8;margin:10px 0 0}
