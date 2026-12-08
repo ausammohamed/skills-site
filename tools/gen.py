@@ -820,12 +820,16 @@ def map_cover(a):
     return None
 def map_share(path,title,img):
     return shbtn(SITE+path,title,img,'مشاركة',aria='مشاركة الصفحة',site=SITE)
+def act_count(a):
+    if a['slug']=='all' and GV.get('all'):
+        return sum(len(g['v']) for g in GV['all'])
+    return mapgen.count(a)
 def acard(a):
     cov=map_cover(a); img=(f'https://i.ytimg.com/vi/{cov}/hqdefault.jpg' if cov else 'assets/og.jpg')
     return (f'<div class="mcard act"><a class="mlink" href="map-{a["slug"]}.html">'
       f'<span class="mimg"><img src="{img}" alt="" loading="lazy" width="480" height="360"></span>'
       f'<span class="mbody"><span class="mt at">{E(a["name"])}</span><span class="msub">{E(a.get("short",""))}</span>'
-      f'<span class="mg">دليل عملي بالخطوات</span><span class="mcount">{vcount(mapgen.count(a))}</span></span></a>'
+      f'<span class="mg">دليل عملي بالخطوات</span><span class="mcount">{vcount(act_count(a))}</span></span></a>'
       f'<div class="vfoot">{map_share("map-"+a["slug"]+".html",a["name"],SITE+img)}</div></div>')
 def mcard(vid,t=None):
     i=mv(vid)
@@ -882,13 +886,12 @@ for a in MAP['activities']:
         if g.get('title'): inner+=f'<div class="mapsec"><span class="bar"></span><h2>{E(g["title"])}</h2></div>'
         inner+='<div class="mgrid">'+''.join(mcard(v) for v in ids)+'</div>'
     ap+=f'<main class="wrap mapbody"><nav class="crumb"><a href="index.html">الرئيسية</a> / <a href="map.html">خريطة مشروعك</a> / <span>{E(a["name"])}</span></nav>'
-    _cnt=mapgen.count(a)
+    _cnt=act_count(a)
     if a['slug']=='all' and GV.get('all'):
         inner=''
         for _grp in GV['all']:
             inner+=f'<div class="mapsec"><span class="bar"></span><h2>{E(_grp["name"])}</h2></div>'
             inner+='<div class="mgrid">'+''.join(mcard(v,t) for v,t in _grp['v'])+'</div>'
-        _cnt=sum(len(_g2['v']) for _g2 in GV['all'])
     ap+=f'<div class="acthead"><h1>{E(a["name"])}</h1><p>{E(a["desc"])}</p><span class="mcount">{vcount(_cnt)}</span></div>'+inner+'</main>'+foot()
     w(f"map-{a['slug']}.html",ap)
 # ---- صفحات الأدلة
