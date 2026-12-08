@@ -1,6 +1,28 @@
 {
  "groups": [
   {
+   "slug": "invest",
+   "name": "الاستثمار وبناء الثروة",
+   "guides": [
+    {
+     "slug": "invest-basics",
+     "name": "أساسيات الاستثمار"
+    },
+    {
+     "slug": "money-management",
+     "name": "إدارة الأموال"
+    },
+    {
+     "slug": "capital-growth",
+     "name": "تنمية رأس المال"
+    },
+    {
+     "slug": "long-term-wealth",
+     "name": "بناء الثروة على المدى الطويل"
+    }
+   ]
+  },
+  {
    "slug": "retail",
    "name": "المحلات التجارية والتجزئة",
    "guides": [
