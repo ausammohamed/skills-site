@@ -128,11 +128,13 @@
    "guides": [
     {
      "slug": "realestate",
-     "name": "دليل إدارة العقارات"
+     "name": "دليل إدارة العقارات",
+     "activity": "realestate"
     },
     {
      "slug": "property-maintenance",
-     "name": "دليل إدارة صيانة العقارات"
+     "name": "دليل إدارة صيانة العقارات",
+     "activity": "maintenance"
     }
    ]
   },

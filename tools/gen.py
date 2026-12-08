@@ -863,9 +863,11 @@ _dd=('<details class="actdd"><summary aria-haspopup="true">الأنشطة'
      '<svg class="chev" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">'
      '<path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
      '</summary><div class="actddpanel">'+''.join(_gp)+'</div></details>')
-mp+='</div></section><section class="wrap mapbody"><div class="mapsec"><span class="bar"></span><h2>حدد نشاط مشروعك</h2>'+_dd+'</div><div class="agrid">'
-mp+=''.join(acard(a) for a in MAP['activities'])
-mp+='</div><p class="note">القسم بيزيد كل ما ينزل فيديو جديد على القناة يخص نشاط جديد.</p></section></main>'+foot()
+_used=set(x.get('activity') for _g2 in GUIDES for x in _g2['guides'] if x.get('activity'))
+_rest=''.join(acard(a) for a in MAP['activities'] if a['slug'] not in _used)
+mp+='</div></section><section class="wrap mapbody"><div class="mapsec"><span class="bar"></span><h2>حدد نشاط مشروعك</h2>'+_dd+'</div>'
+if _rest: mp+='<div class="agrid">'+_rest+'</div>'
+mp+='<p class="note">القسم بيزيد كل ما ينزل فيديو جديد على القناة يخص نشاط جديد.</p></section></main>'+foot()
 w('map.html',mp)
 for a in MAP['activities']:
     ap=head(f"{a['name']} | خريطة مشروعك",a['desc'],'map.html',path=f"map-{a['slug']}.html")
@@ -879,6 +881,9 @@ for a in MAP['activities']:
     ap+=f'<div class="acthead"><h1>{E(a["name"])}</h1><p>{E(a["desc"])}</p><span class="mcount">{vcount(mapgen.count(a))}</span></div>'+inner+'</main>'+foot()
     w(f"map-{a['slug']}.html",ap)
 # ---- صفحات الأدلة
+def _gcard(x):
+    a=next((v for v in MAP['activities'] if v['slug']==x.get('activity')),None)
+    return ('<div class="agrid one">'+acard(a)+'</div>') if a else ''
 for _g in GUIDES:
     for _x in _g['guides']:
         _p='map-guide-%s.html'%_x['slug']
@@ -887,6 +892,7 @@ for _g in GUIDES:
              f'<a href="map.html">خريطة مشروعك</a> / <span>{E(_g["name"])}</span> / <span>{E(_x["name"])}</span></nav>'
              f'<div class="acthead"><h1>{E(_x["name"])}</h1>'
              f'<span class="mcount">{E(_g["name"])}</span></div>'
+             +_gcard(_x)+
              f'<p class="epnote">محتوى الدليل التفصيلي لسه بيتجهّز. هيتضاف هنا أول ما يكون جاهز.</p>'
              f'<a class="nextp" href="map.html"><b>← رجوع لخريطة مشروعك</b></a></main>'+foot())
         w(_p,_h)

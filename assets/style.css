@@ -292,6 +292,7 @@ body.shopen{overflow:hidden}
 .mapsec h2{font-size:23px;margin:0;color:var(--navy)}
 .mapsec .bar{width:5px;height:24px;background:#f5b014;border-radius:3px;flex:none}
 .agrid,.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.agrid.one{grid-template-columns:minmax(0,480px);margin:4px 0 18px}
 .mcard{background:#fff;border:1px solid #e3ebfa;border-radius:14px;overflow:hidden;box-shadow:0 6px 18px #0d225714;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
 .mcard:hover{transform:translateY(-3px);box-shadow:0 12px 26px #0d225726}
 .mcard .mlink{display:flex;flex-direction:column;flex:1}
