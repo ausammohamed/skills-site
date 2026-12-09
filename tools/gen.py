@@ -961,4 +961,18 @@ for _grp in GV.get('all',[]):
         if ep_write(_id, '<a href="map-all.html">كل المشاريع</a>', _t):
             _epdone.add(_id)
 json.dump(dict(cnt=cnt,latest=[i['id'] for i in latestV+latestS],items=len(items),unt=UNT,shorts=len(allS)),open('/tmp/summary.json','w'))
+# ---- sitemap.xml: كل الصفحات المتولدة (تتجدد مع كل بناء)
+import glob as _glob
+_today=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d')
+_pages=[p for p in sorted(_glob.glob('*.html'))+sorted(_glob.glob('m/*.html'))+sorted(_glob.glob('v/*.html')) if p!='404.html']
+_locs=[SITE if p=='index.html' else SITE+p for p in _pages]
+# صفحة الفلتر بتتنسخ من tools/filter.html في الوركفلو، مش بتتولد هنا
+_locs.append(SITE+'filter.html')
+_sm=['<?xml version="1.0" encoding="UTF-8"?>',
+     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+_sm+= [f'<url><loc>{L}</loc><lastmod>{_today}</lastmod></url>' for L in _locs]
+_sm.append('</urlset>')
+open('sitemap.xml','w',encoding='utf8').write('\n'.join(_sm)+'\n')
+print('sitemap urls',len(_locs))
+
 print(cnt,len(items),UNT,len(allS),[i['t'][:30] for i in latestV+latestS])
