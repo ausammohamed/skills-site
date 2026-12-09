@@ -69,7 +69,8 @@ jobs:
           test -s _b/index.html
           test "$(ls _b/v | wc -l)" -gt 0
           rm -rf v m
-          rm -f ./*.html
+          # keep Google Search Console verification files at the site root
+          find . -maxdepth 1 -type f -name '*.html' ! -name 'google*.html' -delete
           cp _b/*.html .
           cp -r _b/v .
           cp -r _b/m .
