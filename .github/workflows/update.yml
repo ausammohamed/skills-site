@@ -72,6 +72,7 @@ jobs:
           # keep Google Search Console verification files at the site root
           find . -maxdepth 1 -type f -name '*.html' ! -name 'google*.html' -delete
           cp _b/*.html .
+          cp _b/sitemap.xml .
           cp -r _b/v .
           cp -r _b/m .
           cp _b/videos.json _b/shorts.json _b/feed.xml tools/
@@ -96,6 +97,7 @@ jobs:
           set -euo pipefail
           mkdir _site
           cp ./*.html _site/
+          find . -maxdepth 1 -type f \( -name '*.xml' -o -name '*.txt' \) -exec cp {} _site/ \;
           cp -r assets v m _site/
           if [ -d preview ]; then cp -r preview _site/; fi
           touch _site/.nojekyll
