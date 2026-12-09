@@ -11,6 +11,29 @@
  </author>
  <published>2025-08-09T07:04:10+00:00</published>
  <entry>
+  <id>yt:video:8felvyMvDTg</id>
+  <yt:videoId>8felvyMvDTg</yt:videoId>
+  <yt:channelId>UCBpXO_QXhs6gbZEiXtR7Z6g</yt:channelId>
+  <title>لو مكانه تعمل إيه؟ مرتب أعلى ومشوار أطول</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/8felvyMvDTg"/>
+  <author>
+   <name>مهارات النجاح</name>
+   <uri>https://www.youtube.com/channel/UCBpXO_QXhs6gbZEiXtR7Z6g</uri>
+  </author>
+  <published>2026-12-09T11:00:27+00:00</published>
+  <updated>2026-12-09T11:00:27+00:00</updated>
+  <media:group>
+   <media:title>لو مكانه تعمل إيه؟ مرتب أعلى ومشوار أطول</media:title>
+   <media:content url="https://www.youtube.com/v/8felvyMvDTg?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i1.ytimg.com/vi/8felvyMvDTg/hqdefault.jpg" width="480" height="360"/>
+   <media:description></media:description>
+   <media:community>
+    <media:starRating count="0" average="0.00" min="1" max="5"/>
+    <media:statistics views="0"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
   <id>yt:video:iZiL3okosVU</id>
   <yt:videoId>iZiL3okosVU</yt:videoId>
   <yt:channelId>UCBpXO_QXhs6gbZEiXtR7Z6g</yt:channelId>
@@ -167,7 +190,7 @@
    <media:description></media:description>
    <media:community>
     <media:starRating count="0" average="0.00" min="1" max="5"/>
-    <media:statistics views="2"/>
+    <media:statistics views="4"/>
    </media:community>
   </media:group>
  </entry>
@@ -329,29 +352,6 @@
    <media:community>
     <media:starRating count="0" average="0.00" min="1" max="5"/>
     <media:statistics views="3"/>
-   </media:community>
-  </media:group>
- </entry>
- <entry>
-  <id>yt:video:EPVub6gQ8nQ</id>
-  <yt:videoId>EPVub6gQ8nQ</yt:videoId>
-  <yt:channelId>UCBpXO_QXhs6gbZEiXtR7Z6g</yt:channelId>
-  <title>تلات حاجات بس / يوم بتلات حاجات مخلصة</title>
-  <link rel="alternate" href="https://www.youtube.com/shorts/EPVub6gQ8nQ"/>
-  <author>
-   <name>مهارات النجاح</name>
-   <uri>https://www.youtube.com/channel/UCBpXO_QXhs6gbZEiXtR7Z6g</uri>
-  </author>
-  <published>2026-12-05T18:00:08+00:00</published>
-  <updated>2026-12-06T22:00:02+00:00</updated>
-  <media:group>
-   <media:title>تلات حاجات بس / يوم بتلات حاجات مخلصة</media:title>
-   <media:content url="https://www.youtube.com/v/EPVub6gQ8nQ?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
-   <media:thumbnail url="https://i2.ytimg.com/vi/EPVub6gQ8nQ/hqdefault.jpg" width="480" height="360"/>
-   <media:description></media:description>
-   <media:community>
-    <media:starRating count="0" average="0.00" min="1" max="5"/>
-    <media:statistics views="10"/>
    </media:community>
   </media:group>
  </entry>
