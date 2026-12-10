@@ -11,6 +11,29 @@
  </author>
  <published>2025-08-09T07:04:10+00:00</published>
  <entry>
+  <id>yt:video:FOgSYIyI5Q8</id>
+  <yt:videoId>FOgSYIyI5Q8</yt:videoId>
+  <yt:channelId>UCBpXO_QXhs6gbZEiXtR7Z6g</yt:channelId>
+  <title>انصلت ومردش عليك اعرف السبب</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/FOgSYIyI5Q8"/>
+  <author>
+   <name>مهارات النجاح</name>
+   <uri>https://www.youtube.com/channel/UCBpXO_QXhs6gbZEiXtR7Z6g</uri>
+  </author>
+  <published>2026-12-10T11:00:10+00:00</published>
+  <updated>2026-12-10T11:00:10+00:00</updated>
+  <media:group>
+   <media:title>انصلت ومردش عليك اعرف السبب</media:title>
+   <media:content url="https://www.youtube.com/v/FOgSYIyI5Q8?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i3.ytimg.com/vi/FOgSYIyI5Q8/hqdefault.jpg" width="480" height="360"/>
+   <media:description></media:description>
+   <media:community>
+    <media:starRating count="0" average="0.00" min="1" max="5"/>
+    <media:statistics views="0"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
   <id>yt:video:EJSU__e-rAE</id>
   <yt:videoId>EJSU__e-rAE</yt:videoId>
   <yt:channelId>UCBpXO_QXhs6gbZEiXtR7Z6g</yt:channelId>
@@ -329,29 +352,6 @@
    <media:community>
     <media:starRating count="0" average="0.00" min="1" max="5"/>
     <media:statistics views="12"/>
-   </media:community>
-  </media:group>
- </entry>
- <entry>
-  <id>yt:video:y4BYVm11Rgg</id>
-  <yt:videoId>y4BYVm11Rgg</yt:videoId>
-  <yt:channelId>UCBpXO_QXhs6gbZEiXtR7Z6g</yt:channelId>
-  <title>غلطت؟ اتعلّم / مش كفاية؟</title>
-  <link rel="alternate" href="https://www.youtube.com/shorts/y4BYVm11Rgg"/>
-  <author>
-   <name>مهارات النجاح</name>
-   <uri>https://www.youtube.com/channel/UCBpXO_QXhs6gbZEiXtR7Z6g</uri>
-  </author>
-  <published>2026-12-06T17:05:00+00:00</published>
-  <updated>2026-12-06T17:05:01+00:00</updated>
-  <media:group>
-   <media:title>غلطت؟ اتعلّم / مش كفاية؟</media:title>
-   <media:content url="https://www.youtube.com/v/y4BYVm11Rgg?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
-   <media:thumbnail url="https://i2.ytimg.com/vi/y4BYVm11Rgg/hqdefault.jpg" width="480" height="360"/>
-   <media:description></media:description>
-   <media:community>
-    <media:starRating count="1" average="5.00" min="1" max="5"/>
-    <media:statistics views="24"/>
    </media:community>
   </media:group>
  </entry>
