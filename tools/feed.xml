@@ -11,6 +11,29 @@
  </author>
  <published>2025-08-09T07:04:10+00:00</published>
  <entry>
+  <id>yt:video:EJSU__e-rAE</id>
+  <yt:videoId>EJSU__e-rAE</yt:videoId>
+  <yt:channelId>UCBpXO_QXhs6gbZEiXtR7Z6g</yt:channelId>
+  <title>لو مكانه تعمل إيه؟ صاحبك طلب سلفة</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/EJSU__e-rAE"/>
+  <author>
+   <name>مهارات النجاح</name>
+   <uri>https://www.youtube.com/channel/UCBpXO_QXhs6gbZEiXtR7Z6g</uri>
+  </author>
+  <published>2026-12-09T19:00:01+00:00</published>
+  <updated>2026-12-09T19:00:02+00:00</updated>
+  <media:group>
+   <media:title>لو مكانه تعمل إيه؟ صاحبك طلب سلفة</media:title>
+   <media:content url="https://www.youtube.com/v/EJSU__e-rAE?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i2.ytimg.com/vi/EJSU__e-rAE/hqdefault.jpg" width="480" height="360"/>
+   <media:description></media:description>
+   <media:community>
+    <media:starRating count="0" average="0.00" min="1" max="5"/>
+    <media:statistics views="1"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
   <id>yt:video:-CnTFruP634</id>
   <yt:videoId>-CnTFruP634</yt:videoId>
   <yt:channelId>UCBpXO_QXhs6gbZEiXtR7Z6g</yt:channelId>
@@ -29,7 +52,7 @@
    <media:description></media:description>
    <media:community>
     <media:starRating count="0" average="0.00" min="1" max="5"/>
-    <media:statistics views="3"/>
+    <media:statistics views="6"/>
    </media:community>
   </media:group>
  </entry>
@@ -121,7 +144,7 @@
    <media:description></media:description>
    <media:community>
     <media:starRating count="0" average="0.00" min="1" max="5"/>
-    <media:statistics views="3"/>
+    <media:statistics views="4"/>
    </media:community>
   </media:group>
  </entry>
@@ -144,7 +167,7 @@
    <media:description></media:description>
    <media:community>
     <media:starRating count="1" average="5.00" min="1" max="5"/>
-    <media:statistics views="1"/>
+    <media:statistics views="6"/>
    </media:community>
   </media:group>
  </entry>
@@ -236,7 +259,7 @@
    <media:description></media:description>
    <media:community>
     <media:starRating count="0" average="0.00" min="1" max="5"/>
-    <media:statistics views="3"/>
+    <media:statistics views="4"/>
    </media:community>
   </media:group>
  </entry>
@@ -329,29 +352,6 @@
    <media:community>
     <media:starRating count="1" average="5.00" min="1" max="5"/>
     <media:statistics views="24"/>
-   </media:community>
-  </media:group>
- </entry>
- <entry>
-  <id>yt:video:9663E7AzHhg</id>
-  <yt:videoId>9663E7AzHhg</yt:videoId>
-  <yt:channelId>UCBpXO_QXhs6gbZEiXtR7Z6g</yt:channelId>
-  <title>مش كل إحساس محتاج قرار / استنى لما تهدى</title>
-  <link rel="alternate" href="https://www.youtube.com/shorts/9663E7AzHhg"/>
-  <author>
-   <name>مهارات النجاح</name>
-   <uri>https://www.youtube.com/channel/UCBpXO_QXhs6gbZEiXtR7Z6g</uri>
-  </author>
-  <published>2026-12-06T15:00:21+00:00</published>
-  <updated>2026-12-06T15:00:23+00:00</updated>
-  <media:group>
-   <media:title>مش كل إحساس محتاج قرار / استنى لما تهدى</media:title>
-   <media:content url="https://www.youtube.com/v/9663E7AzHhg?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
-   <media:thumbnail url="https://i2.ytimg.com/vi/9663E7AzHhg/hqdefault.jpg" width="480" height="360"/>
-   <media:description></media:description>
-   <media:community>
-    <media:starRating count="0" average="0.00" min="1" max="5"/>
-    <media:statistics views="12"/>
    </media:community>
   </media:group>
  </entry>
