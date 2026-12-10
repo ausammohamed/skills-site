@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مساعدك الشخصي لحل المشكلات | مهارات النجاح</title>
+<meta name="description" content="اكتب مشكلتك بكلامك العادي، والمساعد يطلعلك أقرب فيديوهات من مكتبة مهارات النجاح اللي تساعدك تحلها.">
+<link rel="canonical" href="https://selfgrowthskills.github.io/skills-site/assistant.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="مهارات النجاح">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:url" content="https://selfgrowthskills.github.io/skills-site/assistant.html">
+<meta property="og:title" content="مساعدك الشخصي لحل المشكلات | مهارات النجاح">
+<meta property="og:description" content="اكتب مشكلتك بكلامك العادي، والمساعد يطلعلك أقرب فيديوهات من مكتبة مهارات النجاح اللي تساعدك تحلها.">
+<meta property="og:image" content="https://selfgrowthskills.github.io/skills-site/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="مهارات النجاح">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="مساعدك الشخصي لحل المشكلات | مهارات النجاح">
+<meta name="twitter:description" content="اكتب مشكلتك بكلامك العادي، والمساعد يطلعلك أقرب فيديوهات من مكتبة مهارات النجاح اللي تساعدك تحلها.">
+<meta name="twitter:image" content="https://selfgrowthskills.github.io/skills-site/assets/og.jpg">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.asst-main{background:var(--bg)}
+.asst-hero{background:linear-gradient(180deg,#dbe8ff 0,#f4f8ff 100%);padding:22px 0 20px;border-bottom:1px solid #e2e8f0}
+.asst-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.asst-trial{background:#fff7ed;color:#c2410c;border:1px solid #fdba74;border-radius:999px;font-size:12px;font-weight:800;padding:4px 12px}
+.asst-count{color:#475569;font-size:12px;font-weight:700}
+.asst-kicker{margin:0 0 6px;font-size:13px;font-weight:800;color:#c2410c;letter-spacing:0}
+.asst-hero h1{font-size:28px;line-height:1.4;margin:0 0 8px;color:var(--navy);font-weight:800}
+.asst-lead{margin:0 0 16px;color:#475569;font-size:15px;max-width:620px}
+.asst-form{margin:0}
+.asst-box{position:relative;background:#fff;border:2px solid #cbd5e1;border-radius:16px;padding:4px;transition:border-color .15s,box-shadow .15s}
+.asst-box:focus-within{border-color:var(--orange);box-shadow:0 0 0 4px #f973161f}
+.asst-box textarea{display:block;width:100%;border:0;outline:0;resize:none;background:transparent;font-family:inherit;font-size:17px;line-height:1.6;color:var(--ink);padding:10px 12px;min-height:64px}
+.asst-box textarea::placeholder{color:#94a3b8}
+.asst-act{display:flex;align-items:center;gap:10px;padding:0 6px 6px}
+.asst-btn{flex:1;background:var(--orange);color:#fff;border:0;border-radius:12px;font-family:inherit;font-size:17px;font-weight:800;padding:13px 18px;cursor:pointer;box-shadow:0 4px 12px #f9731640}
+.asst-btn:active{transform:translateY(1px)}
+.asst-btn[disabled]{opacity:.55;box-shadow:none;cursor:default}
+.asst-hint{font-size:12px;color:#64748b;padding:0 2px 2px}
+.asst-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.asst-chiplbl{font-size:13px;color:#475569;font-weight:700;align-self:center}
+.asst-chip{background:#fff;border:1px solid #cbd5e1;color:var(--navy);border-radius:999px;font-family:inherit;font-size:13px;font-weight:700;padding:7px 12px;cursor:pointer;line-height:1.3}
+.asst-chip:hover{border-color:var(--orange);color:#c2410c}
+.asst-sec{padding:18px 0 8px}
+.asst-status{font-size:14px;color:#475569;font-weight:700;margin:0 0 12px;min-height:20px}
+.asst-status b{color:var(--navy)}
+.asst-results{display:grid;gap:14px}
+.asst-card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px #0d225714}
+.asst-th{position:relative;display:block;background:#0d2257;aspect-ratio:16/9}
+.asst-th img{width:100%;height:100%;object-fit:cover}
+.asst-dur{position:absolute;inset-inline-start:8px;bottom:8px;background:#0d2257d9;color:#fff;font-size:12px;font-weight:700;padding:2px 7px;border-radius:6px;direction:ltr}
+.asst-body{padding:12px 14px 14px}
+.asst-cat{display:inline-block;background:#eff6ff;color:#1d4ed8;border-radius:999px;font-size:11px;font-weight:800;padding:3px 10px;margin-bottom:7px}
+.asst-title{margin:0 0 7px;font-size:16px;line-height:1.55;font-weight:800;color:var(--navy)}
+.asst-benefit{margin:0;font-size:14px;line-height:1.7;color:#334155}
+.asst-benefit span{color:#c2410c;font-weight:800}
+.asst-foot{display:flex;gap:8px;margin-top:12px}
+.asst-go{flex:1;display:block;text-align:center;background:var(--orange);color:#fff;border-radius:11px;font-size:15px;font-weight:800;padding:11px 14px;box-shadow:0 3px 10px #f9731633}
+.asst-more{display:block;text-align:center;background:#fff;border:1px solid #cbd5e1;color:var(--navy);border-radius:11px;font-size:14px;font-weight:800;padding:11px 14px}
+.asst-empty{background:#fff;border:1px dashed #cbd5e1;border-radius:16px;padding:18px 16px}
+.asst-empty h2{margin:0 0 6px;font-size:19px;color:var(--navy)}
+.asst-empty p{margin:0 0 10px;font-size:14px;color:#475569}
+.asst-empty .asst-results{margin-top:6px}
+.asst-note{margin:18px 0 26px;font-size:12px;color:#64748b;line-height:1.8}
+.asst-note a{color:#1d4ed8;font-weight:700}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media(min-width:760px){
+  .asst-hero h1{font-size:38px}
+  .asst-lead{font-size:17px}
+  .asst-box textarea{min-height:76px;font-size:18px}
+  .asst-act{justify-content:flex-start}
+  .asst-btn{flex:0 0 190px}
+  .asst-results{grid-template-columns:1fr 1fr}
+  .asst-title{font-size:17px}
+}
+@media(min-width:1000px){
+  .asst-results{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+<script>document.documentElement.className+=' js'</script>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="index.html" aria-label="الرئيسية"><img src="assets/logo.png" alt="مهارات النجاح" width="52" height="52"><span class="bname">مهارات النجاح</span></a>
+<button class="burger" aria-label="القائمة" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+<nav id="nav" class="nav"><a href="index.html">الرئيسية</a><a href="categories.html">الأقسام</a><a href="map.html">خريطة مشروعك</a><a href="start.html">ابدأ من هنا</a><a href="assistant.html" class=on aria-current=page>مساعدك الشخصي</a><a href="videos.html">الفيديوهات</a><a href="shorts.html">الشورتس</a><a href="skills.html">المهارات</a><a href="self-growth.html">التطوير الذاتي</a><a href="life-success.html">النجاح في الحياة</a><a href="about.html">من نحن</a></nav>
+<div class="soc"><a href="https://www.facebook.com/ahmed.62855" target="_blank" rel="noopener noreferrer" class="fb" aria-label="فيسبوك"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.5 1.600-1.500h1.700V3.400c-.3 0-1.300-.1-2.400-.1-2.400 0-4 1.400-4 4.100v2.400H7.700V13h2.700v8z"/></svg></a><a href="https://www.youtube.com/@SkillsSelf-growth" target="_blank" rel="noopener noreferrer" class="yt" aria-label="يوتيوب"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg></a><button type="button" class="shbtn icon" data-share data-url="https://selfgrowthskills.github.io/skills-site/assistant.html" data-title="مساعدك الشخصي لحل المشكلات" data-img="https://selfgrowthskills.github.io/skills-site/assets/logo.png" aria-label="مشاركة الصفحة"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg></button></div>
+</div></header>
+<main class="asst-main">
+<section class="asst-hero"><div class="wrap">
+<div class="asst-top"><span class="asst-trial">نسخة تجريبية</span><span class="asst-count" id="libCount"></span></div>
+<p class="asst-kicker">مساعدك الشخصي لحل المشكلات</p>
+<h1>عندك مشكلة ومش عارف تتصرف إزاي؟</h1>
+<p class="asst-lead">اكتب مشكلتك بكلامك العادي زي ما بتحكيها لصاحبك، والمساعد يطلعلك أقرب فيديوهات من مكتبة مهارات النجاح اللي تساعدك تحلها.</p>
+<form class="asst-form" id="asstForm" role="search" autocomplete="off">
+  <div class="asst-box">
+    <label class="sr" for="q">اكتب مشكلتك</label>
+    <textarea id="q" name="q" rows="2" placeholder="اكتب مشكلتك بكلامك العادي…" enterkeyhint="search" spellcheck="false"></textarea>
+    <div class="asst-act"><button class="asst-btn" id="asstBtn" type="submit">ابحث</button><span class="asst-hint">النتايج بتظهر وانت بتكتب</span></div>
+  </div>
+</form>
+<div class="asst-chips" id="chips"><span class="asst-chiplbl">جرّب:</span></div>
+</div></section>
+<section class="wrap asst-sec">
+  <p class="asst-status" id="status" role="status" aria-live="polite"></p>
+  <div class="asst-results" id="results"></div>
+  <div id="empty"></div>
+  <p class="asst-note">النسخة دي تجريبية: البحث بيشتغل جوه متصفحك على ١٧٨ فيديو من مكتبة الموقع، بالكلمات المفتاحية والمرادفات المصرية، من غير أي إرسال لبياناتك لأي سيرفر. النتايج مش توصية طبية أو مالية، وهي فيديوهات تعليمية عامة. لو حابب تدور على فيديو معين من المكتبة، افتح <a href="videos.html">صفحة الفيديوهات</a>.</p>
+</section>
+</main>
+<footer class="foot"><div class="wrap fbar">
+<div class="fbrand"><img src="assets/logo.png" alt="" width="46" height="46"><strong>النجاح ... طريقك للنجاح</strong></div>
+<nav class="flinks"><a href="index.html">الرئيسية</a><a href="about.html">من نحن</a><a href="faq.html">الأسئلة الشائعة</a><a href="privacy.html">سياسة الخصوصية</a></nav>
+</div><p class="copy">© 2026 مهارات النجاح</p></footer>
+<script src="assets/app.js" defer></script>
+<script>
+(function(){
+  "use strict";
+  var CATS={}, V=[], INV=null, N=0, ready=false, lastQ="";
+
+  /* ---------- تطبيع عربي ---------- */
+  function norm(s){
+    return String(s||"")
+      .replace(/[\u064B-\u0652\u0670\u0640]/g,"")
+      .replace(/[\u0625\u0623\u0622\u0671]/g,"\u0627")
+      .replace(/\u0649/g,"\u064A").replace(/\u0626/g,"\u064A")
+      .replace(/\u0629/g,"\u0647").replace(/\u0624/g,"\u0648")
+      .replace(/[\u0621-\u064A0-9a-zA-Z]+/g,function(m){return m;})
+      .replace(/[^\u0621-\u064A0-9a-zA-Z]+/g," ")
+      .replace(/\s+/g," ").trim().toLowerCase();
+  }
+  var STOP={};
+  ("في من علي على عن ان انا انت انتي انتو هو هي هم احنا احنه مش ما لا ليه ليش ازاي ازاى كيف كيفيه عشان علشان بس كمان برضه بردو جدا قوي اوي خالص اللي الي كل شي شيء حاجه حاجة عايز عايزه عاوز عاوزة نفسي عايزين عندي عند مع ولا او ثم قد كان كانت يكون تكون ده دي دا دول فيه فيها بيه بيا ليا ليك ايه ايش اي اى حتي يعني ممكن بحس حاسس حاسه بقيت بقي دايما دايما اوي كده كدا حاجه حاجة شي حد عارف اعرف مش عارفه قادر اقدر لازم عاوز عايز فيه منه ليها ليه قبل بعد تاني تانيه برضو اكتر حوالين بشكل ومش وانت وانا واحنا وهو وهي واخد واخده كنت هيكون بقي").split(" ").forEach(function(w){ if(w) STOP[w]=1; });
+
+  /* ---------- قاموس المرادفات المصري ---------- */
+  var SYN={};
+  (function(){
+    var pairs=[
+      ["فلوس","مال مصاري قروش راتب مرتب دخل"],
+      ["مال","فلوس مصاري قروش"],
+      ["مرتب","راتب فلوس دخل"],
+      ["راتب","مرتب دخل"],
+      ["دخل","فلوس مرتب كسب ايراد"],
+      ["ايراد","دخل"],
+      ["مصاريف","صرف مصاري ميزانيه تدبير"],
+      ["صرف","مصاريف مصاري"],
+      ["ميزانيه","مصاريف تدبير حساب"],
+      ["ادخار","تحويش توفير حوش"],
+      ["تحويش","ادخار توفير"],
+      ["توفير","ادخار تحويش"],
+      ["استثمار","استثمر اصول بورصه"],
+      ["بورصه","اسهم تداول سوق"],
+      ["اسهم","بورصه سهم تداول"],
+      ["تداول","بورصه اسهم صفقه"],
+      ["وقت","تنظيم يوم ساعات"],
+      ["تنظيم","وقت ترتيب نظام"],
+      ["نظم","تنظيم ترتيب"],
+      ["انتظم","تنظيم"],
+      ["ترتيب","تنظيم اولويات"],
+      ["تاجيل","تسويف مماطله تاخير"],
+      ["تسويف","تاجيل مماطله كسل"],
+      ["كسل","تسويف تاجيل همة"],
+      ["مذاكره","دراسه تعلم امتحان"],
+      ["دراسه","مذاكره تعلم"],
+      ["امتحان","مذاكره دراسه"],
+      ["خوف","قلق توتر رعب"],
+      ["قلق","خوف توتر ضغط"],
+      ["توتر","قلق خوف ضغط"],
+      ["ثقه","خجل احترام تقدير"],
+      ["خجل","ثقه كسوف"],
+      ["كسوف","خجل ثقه"],
+      ["غضب","عصبيه انفعال استفزاز"],
+      ["عصبيه","غضب انفعال"],
+      ["انفعال","غضب عصبيه"],
+      ["استفزاز","غضب انفعال"],
+      ["شغل","وظيفه عمل مدير"],
+      ["وظيفه","شغل عمل مرتب"],
+      ["عمل","شغل وظيفه"],
+      ["مدير","رئيس قياده اداره"],
+      ["رئيس","مدير قياده"],
+      ["قياده","قائد مدير"],
+      ["بيع","مبيعات تسويق عميل"],
+      ["مبيعات","بيع تسويق عميل"],
+      ["تسويق","بيع اعلان براند"],
+      ["اعلان","اعلانات تسويق"],
+      ["عميل","عملاء زبون جمهور"],
+      ["عملاء","عميل زبون"],
+      ["زبون","عميل عملاء"],
+      ["سعر","تسعير تكلفه قيمه"],
+      ["تسعير","سعر قيمه"],
+      ["عادات","روتين عاده سلوك"],
+      ["عاده","عادات روتين"],
+      ["روتين","عادات عاده"],
+      ["تركيز","انتباه تشتت ذهن"],
+      ["تشتت","تركيز سرحان موبايل"],
+      ["سرحان","تشتت تركيز"],
+      ["موبايل","تليفون سوشيال انترنت"],
+      ["سوشيال","موبايل تيك فيسبوك انستجرام"],
+      ["انترنت","اونلاين موبايل شغل"],
+      ["اونلاين","انترنت فريلانس"],
+      ["مشروع","بيزنس شركه عمل"],
+      ["بيزنس","مشروع شركه"],
+      ["عقار","شقه عقارات تمليك"],
+      ["شقه","عقار سكن ايجار"],
+      ["ايجار","شقه تمليك"],
+      ["تمليك","شراء شقه عقار"],
+      ["نوم","سهر تعب ارهاق"],
+      ["سهر","نوم تعب"],
+      ["تعب","ارهاق ارهاق نفسي"],
+      ["ارهاق","تعب ضغط"],
+      ["ضغط","قلق توتر ارهاق"],
+      ["اهداف","هدف طموح خطه"],
+      ["هدف","اهداف طموح"],
+      ["خطه","تنظيم اهداف"],
+      ["نجاح","انجاز تفوق تقدم"],
+      ["انجاز","نجاح تقدم"],
+      ["فشل","تعثر خساره"],
+      ["خساره","فشل خسر"],
+      ["علاقات","ناس تواصل اصحاب"],
+      ["تواصل","كلام علاقات انصات"],
+      ["كلام","تواصل اقناع"],
+      ["اقناع","تاثير كلام"],
+      ["تعلم","مذاكره كورس مهاره"],
+      ["مهاره","تعلم تدريب احتراف"],
+      ["تطوير","تعلم نفس تحسين"],
+      ["ذات","نفس تطوير"],
+      ["مستقبل","اهداف خطه"],
+      ["صبر","استمراريه انضباط"],
+      ["انضباط","التزام استمراريه"],
+      ["حماس","انضباط دافع"],
+      ["ضياع","تسويف تشتت"],
+      ["ملل","زهق روتين"],
+      ["زهق","ملل تعب"],
+      ["وحده","عزله ناس"],
+      ["ناس","علاقات تواصل"],
+      ["خجل","كسوف ثقه"],
+      ["مقارنه","ناس ثقه"],
+      ["اجل","تاجيل تسويف مماطله"],
+      ["مؤجل","تاجيل تسويف"],
+      ["ازنق","ضغط تاجيل تسويف"],
+      ["عصبي","غضب انفعال عصبيه استفزاز"],
+      ["عصبيه","غضب انفعال عصبي"],
+      ["منظم","تنظيم ترتيب نظام"],
+      ["صباح","صبح صباحي بدري"],
+      ["صبح","صباح صباحي بدري"],
+      ["اصحي","صحيان صباح بدري نوم"],
+      ["بدري","صباح صحيان نوم"],
+      ["كلمه","كلام اقناع"],
+      ["كلمات","كلام اقناع"],
+      ["محبط","ارهاق طاقه زهق لامبالاه"],
+      ["طاقه","ارهاق تعب طاقه نفسيه"],
+      ["متوتر","توتر قلق ضغط"],
+      ["مشغول","تشتت تفكير كتير تركيز"],
+      ["انام","نوم سهر ارق"],
+      ["ارق","نوم سهر"],
+      ["صحاب","اصحاب علاقات ناس"],
+      ["اصحاب","صحاب علاقات ناس"],
+      ["استغلال","تلاعب حدود صحاب"],
+      ["اه","موافقه حدود"],
+      ["فشل","تعثر خساره بدايه جديده"],
+      ["مشروعي","مشروع بيزنس"],
+      ["احوش","ادخار تحويش توفير"],
+      ["مرتبي","مرتب راتب فلوس"],
+      ["فلوسي","فلوس مال"],
+      ["وقتي","وقت تنظيم"],
+      ["حياتي","حياه تغيير"],
+      ["نفسي","ذات نفس"],
+      ["شغلي","شغل وظيفه"],
+      ["مديري","مدير رئيس"],
+      ["فريقي","فريق قياده"],
+      ["بورصه","اسهم تداول استثمار"],
+      ["استثمر","استثمار فلوس"],
+      ["بيع","مبيعات تسويق"],
+      ["اقنع","اقناع تاثير"],
+      ["غالي","سعر تسعير قيمه"],
+      ["عميل","عملاء زبون"],
+      ["ذاكر","مذاكره دراسه"],
+      ["بنسي","نسا نسيان مذاكره دراسه"],
+      ["نسيان","نسي مذاكره"],
+      ["امتحان","مذاكره دراسه"],
+      ["مشتت","تشتت تركيز"],
+      ["اركز","تركيز انتباه"],
+      ["منظم","تنظيم ترتيب"],
+      ["شقتي","شقه عقار"],
+      ["معروضه","عقار معروض بيع"],
+      ["مبتتباعش","بيع عقار سعر"],
+      ["تلاتين","ثلاثين عمر سن"],
+      ["ضيعت","ضايع ضياع عمر"],
+      ["قائد","قياده مدير فريق"],
+      ["ايجار","شقه تمليك سكن"],
+      ["تمليك","شراء شقه عقار ايجار"],
+      ["ثقي","ثقه خجل كسوف"],
+      ["بخاف","خوف قلق رهاب"],
+      ["اجرب","تجربه مخاطره بدايه"],
+      ["جديده","جديد بدايه تغيير"],
+      ["مدمن","ادمان سوشيال موبايل"],
+      ["سكرول","سوشيال تيك موبايل ادمان"],
+      ["تيك","تيك توك سوشيال"],
+      ["ناس","علاقات تواصل احترام"],
+      ["منتج","بيع تسويق مبيعات سعر"],
+      ["منتجي","منتج بيع تسويق"],
+      ["مذاكره","دراسه تعلم امتحان حفظ"],
+      ["قايد","قياده مدير فريق"],
+      ["قيادي","قياده قايد"],
+      ["ضعيفه","ثقه ضعف خجل"],
+      ["ضعيف","ثقه ضعف"],
+      ["جديده","بدايه جديد"],
+      ["جديد","بدايه"],
+      ["تحترمني","احترام تقدير"],
+      ["مضايقني","ضغط توتر زهق"],
+      ["بيكلكعني","ضغط مدير استغلال"],
+      ["بستفز","استفزاز غضب"],
+      ["متضايق","ضغط توتر"],
+      ["مبسوط","سعاده رضا"],
+      ["زهقت","زهق ملل تعب"],
+      ["تايه","حيره وضوح اهداف"],
+      ["محتار","حيره قرار اختيار"],
+      ["ضيعت","ضياع تايه"],
+      ["معروضه","عقار بيع"],
+      ["مبتتباعش","بيع عقار سعر"]
+    ];
+    pairs.forEach(function(p){
+      var k=norm(p[0]); if(!k) return;
+      var GEN={"تغيير":1,"بدايه":1,"حياه":1,"نجاح":1};
+      var vals=norm(p[1]).split(" ").filter(function(v){ return v&&!GEN[v]; });
+      SYN[k]=(SYN[k]||[]).concat(vals);
+    });
+  })();
+
+  function variants(t){
+    var out=[t];
+    var p=t.replace(/^(وال|بال|كال|فال|لل|ال)/,"");
+    if(p&&p!==t) out.push(p);
+    var s=t.replace(/(ها|هم|هن|نا|كم|كن|ات|ين|ون|يه|يه|ي|ه|ك)$/,"");
+    if(s&&s!==t&&s.length>=3) out.push(s);
+    if(p&&p!==t){ var s2=p.replace(/(ها|هم|هن|نا|كم|كن|ات|ين|ون|يه|ي|ه|ك)$/,""); if(s2&&s2!==p&&s2.length>=3) out.push(s2); }
+    return out;
+  }
+
+  function variantsQ(t){
+    var out=variants(t);
+    if(t.length>=5&&/^[\u0648\u0628\u0644\u0641]/.test(t)) out.push(t.slice(1));
+    if(t.length>=4&&/^[\u0648\u0628\u0644\u0641]/.test(t)){
+      var r=t.slice(1);
+      var p2=r.replace(/^(وال|بال|كال|فال|لل|ال)/,"");
+      if(p2&&p2!==r) out.push(p2);
+    }
+    return out;
+  }
+
+  function qTokens(q){
+    var toks=norm(q).split(" ").filter(function(t){
+      if(!t||STOP[t]||t.length<2) return false;
+      if(/^\u0648/.test(t)&&STOP[t.slice(1)]) return false;
+      return true;
+    });
+    var out=[];
+    toks.forEach(function(t){
+      var set={};
+      [t].concat(SYN[t]||[]).forEach(function(w){
+        variantsQ(w).forEach(function(v){ if(v&&!STOP[v]) set[v]=1; });
+      });
+      out.push({raw:t,forms:Object.keys(set)});
+    });
+    return out;
+  }
+
+  /* ---------- بناء الفهرس ---------- */
+  var PFX={};
+  function addTok(map,tok,w){
+    if(!tok||STOP[tok]) return;
+    variants(tok).forEach(function(v){
+      if(!v||STOP[v]||v.length<2) return;
+      map[v]=Math.max(map[v]||0,w);
+    });
+  }
+  function buildIndex(){
+    INV={}; PFX={};
+    N=V.length;
+    V.forEach(function(v,i){
+      var m={}, mk={};
+      v._kws.forEach(function(k){ norm(k).split(" ").forEach(function(t){ addTok(m,t,3); addTok(mk,t,3); }); });
+      norm(v.title).split(" ").forEach(function(t){ addTok(m,t,1.7); addTok(mk,t,1.7); });
+      norm(v.benefit).split(" ").forEach(function(t){ addTok(m,t,0.8); });
+      norm(CATS[v.cat]||"").split(" ").forEach(function(t){ addTok(m,t,1.0); });
+      v._m=m; v._k=mk;
+      v._phrases=v._kws.map(function(k){ return norm(k); }).filter(function(k){ return k.indexOf(" ")>-1; });
+      for(var t in m){ (INV[t]||(INV[t]=[])).push(i); }
+    });
+    for(var t in INV){
+      var df=INV[t].length, w=Math.min(3.0,0.55+Math.log(1+N/Math.max(1,df))), list=INV[t];
+      for(var j=0;j<list.length;j++){ var mm=V[list[j]]._m, kk=V[list[j]]._k; if(mm[t]!=null) mm[t]=mm[t]*w; if(kk[t]!=null) kk[t]=kk[t]*w; }
+      if(t.length>=4){ for(var k=4;k<=Math.min(t.length,6);k++){ var pf=t.slice(0,k); (PFX[pf]||(PFX[pf]=[])).push(t); } }
+    }
+  }
+
+  function fuzzyTokens(form){
+    if(form.length<4) return null;
+    var out=null, seen={};
+    for(var k=4;k<=Math.min(form.length,6);k++){
+      var arr=PFX[form.slice(0,k)];
+      if(!arr) continue;
+      for(var j=0;j<arr.length;j++){
+        var t=arr[j];
+        if(t===form||seen[t]) continue;
+        if(t.indexOf(form)===0||form.indexOf(t)===0){ (out||(out=[])).push(t); seen[t]=1; }
+      }
+    }
+    return out;
+  }
+
+  var CATTOK=null;
+  function catTokens(){
+    if(CATTOK) return CATTOK;
+    CATTOK={};
+    for(var code in CATS){
+      CATTOK[code]={};
+      norm(CATS[code]).split(" ").forEach(function(t){ if(t&&!STOP[t]) CATTOK[code][t]=1; });
+    }
+    return CATTOK;
+  }
+  function score(q){
+    var toks=qTokens(q);
+    if(!toks.length) return [];
+    var nq=norm(q), sc={}, strong={}, allForms={}, fh={};
+    toks.forEach(function(tk){ tk.forms.forEach(function(f){ allForms[f]=1; }); });
+    var ct=catTokens();
+    toks.forEach(function(tk){
+      var best={}, bestK={};
+      tk.forms.forEach(function(f){
+        var list=INV[f], j, i, w, kw2;
+        if(list){ for(j=0;j<list.length;j++){ i=list[j]; w=V[i]._m[f]||0; if(w>(best[i]||0)) best[i]=w;
+          kw2=V[i]._k[f]||0;
+          if(kw2>(bestK[i]||0)) bestK[i]=kw2;
+          if(kw2>0){ var e=fh[i]||(fh[i]={n:0,s:{}}); if(!e.s[f]){ e.s[f]=1; e.n++; } } } }
+        var fz=fuzzyTokens(f);
+        if(fz){ for(var a=0;a<fz.length;a++){ var t2=fz[a], l2=INV[t2]; if(!l2) continue;
+          for(j=0;j<l2.length;j++){ i=l2[j]; w=(V[i]._m[t2]||0)*0.6; if(w>(best[i]||0)) best[i]=w;
+            kw2=(V[i]._k[t2]||0)*0.6; if(kw2>(bestK[i]||0)) bestK[i]=kw2; } } }
+      });
+      for(var i2 in best){
+        sc[i2]=(sc[i2]||0)+best[i2];
+        if(bestK[i2]>(strong[i2]||0)) strong[i2]=bestK[i2];
+      }
+    });
+    var out=[];
+    for(var i in sc){
+      if((strong[i]||0)<1.6) continue;
+      var v=V[i], s=sc[i];
+      for(var p=0;p<v._phrases.length;p++){ if(nq.indexOf(v._phrases[p])>-1) s+=3.5; }
+      var nt=norm(v.title);
+      if(nt&&nq.indexOf(nt)>-1) s+=5;
+      else if(nt&&nt.indexOf(nq)>-1&&nq.length>8) s+=2.2;
+      var cset=ct[v.cat]||{}, ch=0;
+      for(var t3 in cset){ if(allForms[t3]) ch++; }
+      if(ch) s+=5*Math.min(ch,2);
+      if(fh[i]) s+=0.5*Math.min(fh[i].n,4);
+      out.push({i:+i,s:s});
+    }
+    out.sort(function(a,b){ return b.s-a.s; });
+    return out;
+  }
+
+  /* ---------- الرسم ---------- */
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function card(v){
+    var id=v.id, url="https://www.youtube.com/watch?v="+id;
+    return '<article class="asst-card">'
+      +'<a class="asst-th" href="'+url+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(v.title)+'">'
+      +'<img src="https://i.ytimg.com/vi/'+id+'/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">'
+      +'<span class="asst-dur">'+esc(v.dur)+'</span></a>'
+      +'<div class="asst-body"><span class="asst-cat">'+esc(CATS[v.cat]||"")+'</span>'
+      +'<h2 class="asst-title">'+esc(v.title)+'</h2>'
+      +'<p class="asst-benefit"><span>بيفيد مين: </span>'+esc(v.benefit)+'</p>'
+      +'<div class="asst-foot"><a class="asst-go" href="'+url+'" target="_blank" rel="noopener noreferrer">▶ شاهد</a>'
+      +'<a class="asst-more" href="v/'+id+'.html">الوصف والتفاصيل</a></div></div></article>';
+  }
+  var resultsEl=document.getElementById("results"),
+      emptyEl=document.getElementById("empty"),
+      statusEl=document.getElementById("status"),
+      inputEl=document.getElementById("q");
+
+  var FALLBACK_CATS=["التركيز والوقت والعادات","المال والثروة والدخل","النجاح والتحفيز والتغيير"];
+  var STARTERS=["PI_OUYXBTqI","FMZdXNIJJi8","DgDGmvDDk48"];
+
+  function emptyState(q, ranked){
+    var bestByCat={};
+    ranked.slice(0,40).forEach(function(r){
+      var c=CATS[V[r.i].cat];
+      if(!bestByCat[c]||r.s>bestByCat[c]) bestByCat[c]=r.s;
+    });
+    var cats=Object.keys(bestByCat).sort(function(a,b){ return bestByCat[b]-bestByCat[a]; }).slice(0,3);
+    while(cats.length<3){ cats.push(FALLBACK_CATS[cats.length]); }
+    var html='<div class="asst-empty"><h2>مفيش فيديو بيطابق كلامك بالظبط</h2>'
+      +'<p>مش مشكلة. جرّب تكتبها بكلمات أبسط أو أقصر، أو ابدأ من أقرب موضوع:</p><div class="asst-chips">';
+    cats.forEach(function(c){ html+='<button type="button" class="asst-chip" data-fill="'+esc(c)+'">'+esc(c)+'</button>'; });
+    html+='</div><p style="margin-top:14px">وفيديوهات ننصحك تبدأ بيها لحد ما نلاقي اللي يناسبك:</p><div class="asst-results">';
+    STARTERS.forEach(function(id){ var v=V.filter(function(x){ return x.id===id; })[0]; if(v) html+=card(v); });
+    html+='</div></div>';
+    emptyEl.innerHTML=html;
+    resultsEl.innerHTML="";
+    statusEl.innerHTML="";
+    var best=ranked.length?ranked[0].s:0;
+    if(q&&best>0.8){ emptyEl.querySelector("h2").textContent="قربنا، بس مش لاقيين تطابق كافي"; }
+    emptyEl.querySelectorAll("[data-fill]").forEach(function(b){
+      b.addEventListener("click",function(){ inputEl.value=b.getAttribute("data-fill"); doSearch(true); inputEl.focus(); });
+    });
+  }
+
+  function doSearch(scroll){
+    if(!ready) return;
+    var q=inputEl.value.trim();
+    lastQ=q;
+    if(q.length<2){
+      resultsEl.innerHTML=""; emptyEl.innerHTML=""; statusEl.innerHTML="";
+      document.getElementById("libCount").textContent="مكتبة الفيديوهات: "+N+" فيديو";
+      return;
+    }
+    var ranked=score(q);
+    var best=ranked.length?ranked[0].s:0;
+    var floor=Math.max(3,best*0.35);
+    var hits=ranked.filter(function(r){ return r.s>=floor; }).slice(0,5);
+    if(!hits.length){
+      emptyState(q,ranked);
+    } else {
+      emptyEl.innerHTML="";
+      var html="";
+      hits.forEach(function(h){ html+=card(V[h.i]); });
+      resultsEl.innerHTML=html;
+      statusEl.innerHTML = hits.length===1
+        ? 'لقينا <b>فيديو واحد</b> قريب من كلامك'
+        : 'لقينا <b>'+hits.length+' فيديوهات</b> قريبة من كلامك، الأقرب الأول';
+    }
+    if(scroll){ document.querySelector(".asst-sec").scrollIntoView({behavior:"smooth",block:"start"}); }
+  }
+
+  var timer=null;
+  inputEl.addEventListener("input",function(){
+    clearTimeout(timer);
+    timer=setTimeout(function(){ doSearch(false); },150);
+  });
+  inputEl.addEventListener("keydown",function(e){
+    if(e.key==="Enter"&&!e.shiftKey){ e.preventDefault(); clearTimeout(timer); doSearch(true); }
+  });
+  document.getElementById("asstForm").addEventListener("submit",function(e){
+    e.preventDefault(); clearTimeout(timer); doSearch(true);
+  });
+
+  var EXAMPLES=["بضيّع يومي كله ومش عارف أنظم وقتي","مرتبي بيخلص قبل آخر الشهر","عندي خوف من الكلام قدام الناس","مش عارف أبدأ مشروعي منين","بتعلم كتير ومفيش نتيجة","متوتر من الشغل ومديري بيكلكعني"];
+  var chips=document.getElementById("chips");
+  EXAMPLES.forEach(function(t){
+    var b=document.createElement("button");
+    b.type="button"; b.className="asst-chip"; b.textContent=t;
+    b.addEventListener("click",function(){ inputEl.value=t; doSearch(true); inputEl.focus(); });
+    chips.appendChild(b);
+  });
+
+  fetch("assistant-index.json").then(function(r){ return r.json(); }).then(function(d){
+    CATS=d.c;
+    V=d.v.map(function(a){ return {id:a[0],title:a[1],dur:a[2],cat:a[3],benefit:a[4],_kws:a[5]}; });
+    buildIndex();
+    ready=true;
+    document.getElementById("libCount").textContent="مكتبة الفيديوهات: "+N+" فيديو";
+    var qp="";
+    try{ qp=new URLSearchParams(location.search).get("q")||""; }catch(e){}
+    if(qp.trim().length>1){ inputEl.value=qp; doSearch(false); }
+    if(inputEl.value.trim().length>1) doSearch(false);
+    if(location.search.indexOf("debug")>-1){ window.__asst={V:function(){return V;},score:score,qTokens:qTokens,CATS:CATS,norm:norm}; }
+  }).catch(function(){
+    statusEl.textContent="تعذر تحميل بيانات الفيديوهات. جرّب تحديث الصفحة.";
+  });
+})();
+</script>
+</body>
+</html>
