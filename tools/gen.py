@@ -799,7 +799,7 @@ sp+='</main>'+foot()
 w('shorts.html',sp)
 
 # ---- reels page (ريلز الموقع)
-REEL_SRC='assets/skills-reel.mp4'
+REEL_SRC='assets/4-skills-reel.mp4'
 REEL_POSTER='assets/skills-reel.jpg'
 REELCAP=f"""<p>مش محتاج تدفع فلوس… ولا تعمل حساب… ولا حتى تسجل.</p>
 <p>كل ده في مكان واحد، والأحلى إنه مجاني ١٠٠٪.</p>
