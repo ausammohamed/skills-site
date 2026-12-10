@@ -815,6 +815,7 @@ REELCSS="""<style>.reel{display:grid;grid-template-columns:minmax(0,400px) minma
 .reelcap a{color:#1d4ed8;font-weight:700;word-break:break-word}
 .reelcap .tags{color:#1d4ed8;font-weight:700;font-size:15px}
 .reelact{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.reelact .btn,.reelact .btn.yt{color:#fff;text-decoration:none}
 @media(max-width:760px){.reel{grid-template-columns:1fr;gap:18px}.reelbox video{max-height:none}.reelcap{padding:18px}}</style>"""
 rp=head('ريلز مهارات النجاح | مهارات النجاح','فيديو قصير عن موقع مهارات النجاح: مجاني بالكامل من غير تسجيل، ومعرفة ومهارات في كل المجالات.','reels.html',path='reels.html').replace('</head>',REELCSS+'</head>',1)
 rp+=f'''<main class="wrap"><div class="phead"><h1>ريلز مهارات النجاح</h1><p>فيديو قصير: الموقع مجاني بالكامل، وإيه اللي هتلاقيه فيه.</p></div>
