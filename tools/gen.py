@@ -60,7 +60,7 @@ def shbtn(u,t,img=None,label='مشاركة',cls='',aria=None,site=None):
       +f' aria-label="{E(aria)}">{SHARE_ICON}'
       +(f'<span>{E(label)}</span>' if label else '')+'</button>')
 SITE_SHARE=shbtn(SITE,'مهارات النجاح',SITE+'assets/logo.png',None,'icon','مشاركة الموقع')
-NAV=[('index.html','الرئيسية'),('categories.html','الأقسام'),('map.html','خريطة مشروعك'),('start.html','ابدأ من هنا'),('videos.html','الفيديوهات'),('shorts.html','الشورتس'),('reels.html','الريلز'),('skills.html','المهارات'),('self-growth.html','التطوير الذاتي'),('life-success.html','النجاح في الحياة'),('about.html','من نحن')]
+NAV=[('index.html','الرئيسية'),('categories.html','الأقسام'),('map.html','خريطة مشروعك'),('start.html','ابدأ من هنا'),('videos.html','الفيديوهات'),('shorts.html','الشورتس'),('skills.html','المهارات'),('self-growth.html','التطوير الذاتي'),('life-success.html','النجاح في الحياة'),('about.html','من نحن')]
 def head(title,desc,active,path='',base=False,img=None,imgw=1200,imgh=630,ogtype='website'):
     BASE='<base href="../">' if base else ''
     CANON=SITE+path if path else SITE
@@ -797,31 +797,6 @@ if len(allS)>24: sp+='<div class="more"><button class="btn ghost" data-more="all
 sp+=f'<p class="note">القناة تضم {TS} شورت، منها {UNT} شورت بدون عنوان على يوتيوب (يظهر بتاريخ النشر) ولم تُعرض هنا.</p>'
 sp+='</main>'+foot()
 w('shorts.html',sp)
-
-# ---- reels page (ريلز الموقع)
-REEL_SRC='assets/4-skills-reel.mp4'
-REEL_POSTER='assets/skills-reel.jpg'
-REELCAP=f"""<p>مش محتاج تدفع فلوس… ولا تعمل حساب… ولا حتى تسجل.</p>
-<p>كل ده في مكان واحد، والأحلى إنه مجاني ١٠٠٪.</p>
-<p>موقع «مهارات النجاح» جمعنالك فيه المعرفة والمهارات اللي بتعمل فرق حقيقي في حياتك ومستقبلك: تطوير الذات، التفكير، إدارة الوقت، المال والاستثمار، التسويق، المبيعات، الإدارة والنجاح في الشغل… وحاجات تانية كتير في مختلف المجالات.</p>
-<p>ادخل الموقع وشوف بنفسك: <a href="{SITE}">{SITE}</a><br>واشترك في القناة: <a href="{CH}" target="_blank" rel="noopener noreferrer">{CH}</a></p>
-<p>النجاح مش حظ… بل معرفة ومهارات وقرارات صح.</p>
-<p class="tags">#مهارات_النجاح #تطوير_الذات #إدارة_الوقت #الاستثمار #التسويق #المبيعات</p>"""
-REELCSS="""<style>.reel{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:32px;align-items:start;margin:0 0 24px}
-.reelbox{background:#0d2257;border-radius:18px;padding:10px;box-shadow:0 18px 40px #0d225726}
-.reelbox video{width:100%;height:auto;max-height:72vh;display:block;border-radius:12px;background:#000}
-.reelcap{background:#fff;border-radius:18px;padding:22px 24px;box-shadow:0 10px 30px #0d225714;font-size:17px;line-height:1.9;color:#26364d}
-.reelcap p{margin:0 0 12px}
-.reelcap a{color:#1d4ed8;font-weight:700;word-break:break-word}
-.reelcap .tags{color:#1d4ed8;font-weight:700;font-size:15px}
-.reelact{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.reelact .btn,.reelact .btn.yt{color:#fff;text-decoration:none}
-@media(max-width:760px){.reel{grid-template-columns:1fr;gap:18px}.reelbox video{max-height:none}.reelcap{padding:18px}}</style>"""
-rp=head('ريلز مهارات النجاح | مهارات النجاح','فيديو قصير عن موقع مهارات النجاح: مجاني بالكامل من غير تسجيل، ومعرفة ومهارات في كل المجالات.','reels.html',path='reels.html').replace('</head>',REELCSS+'</head>',1)
-rp+=f'''<main class="wrap"><div class="phead"><h1>ريلز مهارات النجاح</h1><p>فيديو قصير: الموقع مجاني بالكامل، وإيه اللي هتلاقيه فيه.</p></div>
-<div class="reel"><div class="reelbox"><video controls playsinline preload="metadata" poster="{REEL_POSTER}" width="1080" height="1920"><source src="{REEL_SRC}" type="video/mp4">متصفحك مش بيدعم تشغيل الفيديو. <a href="{REEL_SRC}">حمّل الفيديو</a>.</video></div>
-<div class="reelcap">{REELCAP}<div class="reelact"><a class="btn" href="{SITE}">ادخل الموقع</a><a class="btn yt" href="{CH}" target="_blank" rel="noopener noreferrer">اشترك في القناة</a></div></div></div></main>'''+foot()
-w('reels.html',rp)
 
 # ---- خريطة مشروعك
 import mapgen
