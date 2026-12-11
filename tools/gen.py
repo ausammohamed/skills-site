@@ -20,6 +20,8 @@ CATINFO={
 }
 COL={'money':'#f5b014','success':'#f97316','stocks':'#16a34a','time':'#0ea5e9','sales':'#ec4899','psych':'#8b5cf6','mgmt':'#0891b2','realestate':'#ca8a04'}
 ORDER=['money','success','stocks','time','sales','psych','mgmt','realestate']
+# كروت إضافية مثبّتة في أول قسم: الفيديو بيفضل في قسمه الأساسي وبيظهر كمان أول كارت هنا
+PIN={'success':['ZI2vdN_ViM0']}
 FIT={'المال والثروة والدخل': 4.73, 'النجاح والتحفيز والتغيير': 4.26, 'البورصة والأسهم': 5.9, 'التركيز والوقت والعادات': 4.16, 'التسويق والمبيعات والتواصل': 3.51, 'فهم النفس والتفكير': 4.88, 'الإدارة والقيادة والوظيفة': 3.99, 'العقارات': 8.24}
 CBAND_CSS='.cimg{container-type:inline-size}.cband{position:absolute;top:78.3%;bottom:2.8%;left:27.5%;right:21.5%;display:flex;align-items:center;justify-content:center;background:linear-gradient(#12336f,#08204f);color:#fff;font-weight:800;font-size:15px;font-size:6cqw;line-height:1;border-radius:6px;white-space:nowrap;overflow:hidden}'
 DESC={d['id']:d['desc'] for d in json.load(open('descriptions.json'))}
@@ -36,6 +38,8 @@ NV=len(json.load(open('videos.json'))['entries']); NS=len(json.load(open('shorts
 byid={i['id']:i for i in items}
 cnt={c:{'V':0,'S':0} for c in ORDER}
 for i in items: cnt[i['c']][i['k']]+=1
+for _pc,_pids in PIN.items():
+    cnt[_pc]['V']+=sum(1 for _x in _pids if _x in byid and byid[_x]['c']!=_pc)
 # latest per type, newest first
 latestV=[i for i in items if i['k']=='V'][:4]
 latestS=[i for i in items if i['k']=='S'][:4]
@@ -188,6 +192,7 @@ else: print('WARN: tools/assistant.html مش موجود')
 # ---- cat pages
 def tabs(c):
     vs=[i for i in items if i['c']==c and i['k']=='V']; ss=[i for i in items if i['c']==c and i['k']=='S']
+    vs=[byid[_x] for _x in PIN.get(c,[]) if _x in byid and _x not in [i['id'] for i in vs]]+vs
     def grid(lst,idn,cls):
         return f'<div class="vgrid {cls}" id="{idn}">'+''.join(vcard(i,False,n>=24) for n,i in enumerate(lst))+'</div>'+(f'<div class="more"><button class="btn ghost" data-more="{idn}">عرض المزيد</button></div>' if len(lst)>24 else '')
     return vs,ss,grid
