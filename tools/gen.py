@@ -860,6 +860,14 @@ def mcard(vid,t=None):
     i=mv(vid)
     if not i: return ''
     ttl=t or i['t']
+    if vid == 'q9byN_nQOfw':
+        d=dur(i['d']); img=f'https://i.ytimg.com/vi/{vid}/mqdefault.jpg'; detail=f'v/{vid}.html'
+        return (f'<div class="mcard"><a class="mlink" href="{detail}">'
+          f'<span class="mimg"><img src="{img}" alt="" loading="lazy" width="320" height="180">'
+          f'<span class="play" aria-hidden="true"></span><span class="dur">{d}</span>'
+          +f'</span><span class="mbody"><span class="mt">{E(ttl)}</span><span class="mg">دليل عملي بالخطوات</span></span></a>'
+          f'<div class="vfoot"><a class="dlink" href="{detail}">الوصف والتفاصيل</a>'
+          f'{shbtn(SITE+detail,ttl,img,"مشاركة",aria="مشاركة الفيديو",site=SITE)}</div></div>')
     d=dur(i['d']); img=f'https://i.ytimg.com/vi/{vid}/hqdefault.jpg'
     return (f'<div class="mcard"><a class="mlink" href="m/{vid}.html">'
       f'<span class="mimg"><img src="{img}" alt="" loading="lazy" width="480" height="360">'
